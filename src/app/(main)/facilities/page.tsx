@@ -31,14 +31,7 @@ export default function FacilitiesPage() {
         }}
       >
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "24px",
-              textAlign: "center",
-            }}
-          >
+          <div className="grid-stats-4">
             <div className="fade-in">
               <h3
                 style={{
@@ -109,13 +102,7 @@ export default function FacilitiesPage() {
               development.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             {schoolFacilities.map((facility) => (
               <div
                 key={facility.title}

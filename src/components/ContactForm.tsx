@@ -8,13 +8,7 @@ export default function ContactForm() {
         alert("Thank you for your message! We will respond shortly.");
       }}
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "16px",
-        }}
-      >
+      <div className="form-row-2-sm">
         <div className="form-group">
           <label>
             Your Name <span>*</span>

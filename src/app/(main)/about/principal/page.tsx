@@ -27,14 +27,7 @@ export default function PrincipalPage() {
 
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "380px 1fr",
-              gap: "48px",
-              alignItems: "start",
-            }}
-          >
+          <div className="grid-sidebar-left">
             <div
               className="fade-in"
               style={{
@@ -48,13 +41,7 @@ export default function PrincipalPage() {
               <img
                 src={withBasePath(principalMessage.image)}
                 alt={principalMessage.name}
-                style={{
-                  width: "100%",
-                  height: "420px",
-                  objectFit: "cover",
-                  objectPosition: "top",
-                  display: "block",
-                }}
+                className="leadership-portrait"
               />
               <div style={{ padding: "24px", textAlign: "center" }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "6px" }}>
@@ -175,13 +162,8 @@ export default function PrincipalPage() {
             </h2>
           </div>
           <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "24px",
-              textAlign: "center",
-              marginBottom: "40px",
-            }}
+            className="grid-stats-4"
+            style={{ marginBottom: "40px" }}
           >
             <div
               className="fade-in"

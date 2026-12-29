@@ -11,13 +11,7 @@ export default function InquiryForm() {
       }}
       className="fade-in"
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px",
-        }}
-      >
+      <div className="form-row-2">
         <div className="form-group">
           <label>
             Student&apos;s First Name <span>*</span>
@@ -41,13 +35,7 @@ export default function InquiryForm() {
           />
         </div>
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px",
-        }}
-      >
+      <div className="form-row-2">
         <div className="form-group">
           <label>
             Email Address <span>*</span>
@@ -71,13 +59,7 @@ export default function InquiryForm() {
           />
         </div>
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px",
-        }}
-      >
+      <div className="form-row-2">
         <div className="form-group">
           <label>
             Choose Class <span>*</span>

@@ -63,46 +63,24 @@ export default function GalleryPage() {
               </button>
             ))}
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "16px",
-            }}
-          >
+          <div className="grid-gallery">
             {filtered.map((item, idx) => (
               <div
                 key={`${item.src}-${idx}`}
-                className="fade-in visible gallery-item"
+                className={`fade-in visible gallery-item${
+                  activeCategory === "All" && item.tall ? " gallery-item-tall" : ""
+                }`}
                 style={{
                   borderRadius: "12px",
                   overflow: "hidden",
                   position: "relative",
                   cursor: "pointer",
-                  ...(activeCategory === "All" && item.tall
-                    ? { gridRow: "span 2" }
-                    : {}),
                 }}
               >
                 <img
                   src={withBasePath(item.src)}
                   alt={item.caption}
-                  style={
-                    activeCategory === "All" && item.tall
-                      ? {
-                          width: "100%",
-                          height: "100%",
-                          minHeight: "416px",
-                          objectFit: "cover",
-                          display: "block",
-                        }
-                      : {
-                          width: "100%",
-                          height: "200px",
-                          objectFit: "cover",
-                          display: "block",
-                        }
-                  }
+                  className="gallery-item-img"
                 />
                 <div
                   className="overlay"

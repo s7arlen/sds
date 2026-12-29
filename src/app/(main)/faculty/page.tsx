@@ -61,13 +61,7 @@ export default function FacultyPage() {
             />
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-faculty">
             {facultyMembers.map((member, idx) => (
               <div
                 key={`${member.name}-${idx}`}

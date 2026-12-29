@@ -25,14 +25,7 @@ export default function AboutPage() {
 
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "60px",
-              alignItems: "center",
-            }}
-          >
+          <div className="grid-2">
             <div className="fade-in">
               <div
                 className="section-label"
@@ -40,7 +33,7 @@ export default function AboutPage() {
               >
                 Guaranteed &amp; Certified
               </div>
-              <h2 style={{ fontSize: "38px", marginBottom: "20px" }}>
+              <h2 className="section-heading-lg">
                 Welcome to St. Dominic&apos;s School
               </h2>
               <p
@@ -154,27 +147,10 @@ export default function AboutPage() {
                 <img
                   src={withBasePath("/uploads/campus/school-greenery.jpg")}
                   alt="St. Dominic's School Campus"
-                  style={{
-                    width: "100%",
-                    height: "450px",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
+                  className="overlap-img-main-tall"
                 />
               </div>
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "-20px",
-                  left: "-20px",
-                  width: "160px",
-                  height: "160px",
-                  borderRadius: "16px",
-                  overflow: "hidden",
-                  border: "6px solid var(--white)",
-                  boxShadow: "var(--shadow-lg)",
-                }}
-              >
+              <div className="overlap-badge-left">
                 <img
                   src={withBasePath("/uploads/campus/about-students-2.jpg")}
                   alt="Students at St. Dominic's"
@@ -189,15 +165,7 @@ export default function AboutPage() {
       {/* Our Patron & Crest */}
       <section className="section" style={{ background: "var(--white)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "340px 1fr",
-              gap: "48px",
-              alignItems: "center",
-              marginBottom: "64px",
-            }}
-          >
+          <div className="grid-patron">
             <div
               className="fade-in"
               style={{
@@ -234,9 +202,7 @@ export default function AboutPage() {
               >
                 Our Patron
               </div>
-              <h2 style={{ fontSize: "34px", marginBottom: "16px" }}>
-                St. Dominic de Guzman
-              </h2>
+              <h2 className="section-heading-lg">St. Dominic de Guzman</h2>
               <p
                 style={{
                   fontSize: "16px",
@@ -270,20 +236,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div
-            className="fade-in"
-            style={{
-              background:
-                "linear-gradient(135deg, var(--dark-green), var(--primary-green))",
-              color: "var(--white)",
-              borderRadius: "20px",
-              padding: "40px",
-              display: "grid",
-              gridTemplateColumns: "160px 1fr",
-              gap: "32px",
-              alignItems: "center",
-            }}
-          >
+          <div className="fade-in grid-crest">
             <img
               src={withBasePath("/logo.png")}
               alt="St. Dominic's School Crest"
@@ -346,13 +299,7 @@ export default function AboutPage() {
               Dominic&apos;s School.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "30px",
-            }}
-          >
+          <div className="grid-3-lg">
             <div
               className="card fade-in"
               style={{ borderTop: "4px solid var(--accent-gold)" }}
@@ -412,13 +359,7 @@ export default function AboutPage() {
               commitment.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "30px",
-            }}
-          >
+          <div className="grid-3-lg">
             <div
               className="fade-in"
               style={{

@@ -42,14 +42,7 @@ export default function MandatoryDetailsPage() {
               return (
                 <div
                   key={category.name}
-                  className="fade-in"
-                  style={{
-                    background: "var(--white)",
-                    borderRadius: "20px",
-                    padding: "32px",
-                    boxShadow: "var(--shadow-md)",
-                    borderTop: "4px solid var(--accent-gold)",
-                  }}
+                  className="fade-in doc-category-card"
                 >
                   <div
                     style={{
@@ -104,13 +97,7 @@ export default function MandatoryDetailsPage() {
                     </span>
                   </div>
 
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "repeat(2,1fr)",
-                      gap: "14px",
-                    }}
-                  >
+                  <div className="doc-link-grid">
                     {items.map((doc) => (
                       <Link
                         key={doc.slug}

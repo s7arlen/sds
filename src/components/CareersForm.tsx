@@ -11,13 +11,7 @@ export default function CareersForm() {
       }}
       className="fade-in"
     >
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px",
-        }}
-      >
+      <div className="form-row-2">
         <div className="form-group">
           <label>
             Full Name <span>*</span>
@@ -41,13 +35,7 @@ export default function CareersForm() {
           />
         </div>
       </div>
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "20px",
-        }}
-      >
+      <div className="form-row-2">
         <div className="form-group">
           <label>
             Phone Number <span>*</span>

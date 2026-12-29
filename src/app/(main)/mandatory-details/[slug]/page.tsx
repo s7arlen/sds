@@ -52,23 +52,8 @@ export default async function MandatoryDocDetailPage({
 
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 340px",
-              gap: "32px",
-              alignItems: "start",
-            }}
-          >
-            <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "20px",
-                padding: "32px",
-                boxShadow: "var(--shadow-lg)",
-              }}
-            >
+          <div className="grid-sidebar-right">
+            <div className="fade-in form-card-white">
               <div
                 style={{
                   display: "flex",
@@ -134,7 +119,7 @@ export default async function MandatoryDocDetailPage({
                   <iframe
                     src={pdfUrl}
                     title={doc.title}
-                    style={{ width: "100%", height: "720px", border: "none" }}
+                    className="doc-pdf-frame"
                   />
                 </div>
               ) : (

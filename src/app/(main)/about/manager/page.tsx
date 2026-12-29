@@ -27,14 +27,7 @@ export default function ManagerPage() {
 
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "380px 1fr",
-              gap: "48px",
-              alignItems: "start",
-            }}
-          >
+          <div className="grid-sidebar-left">
             <div
               className="fade-in"
               style={{
@@ -48,13 +41,7 @@ export default function ManagerPage() {
               <img
                 src={withBasePath(managerMessage.image)}
                 alt={managerMessage.name}
-                style={{
-                  width: "100%",
-                  height: "420px",
-                  objectFit: "cover",
-                  objectPosition: "top",
-                  display: "block",
-                }}
+                className="leadership-portrait"
               />
               <div style={{ padding: "24px", textAlign: "center" }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "6px" }}>
@@ -149,13 +136,7 @@ export default function ManagerPage() {
               sanctuary of growth.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             {managerMessage.commitments.map((item) => (
               <div
                 key={item.title}

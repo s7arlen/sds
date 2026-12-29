@@ -34,25 +34,9 @@ export default function TestimonialsPage() {
               every day.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2,1fr)",
-              gap: "30px",
-            }}
-          >
+          <div className="grid-2-equal">
             {alumniTestimonials.map((item) => (
-              <div
-                key={item.name}
-                className="fade-in"
-                style={{
-                  background: "var(--white)",
-                  borderRadius: "20px",
-                  padding: "40px",
-                  boxShadow: "var(--shadow-md)",
-                  position: "relative",
-                }}
-              >
+              <div key={item.name} className="fade-in testimonial-card">
                 <div
                   style={{
                     fontSize: "60px",
@@ -119,13 +103,7 @@ export default function TestimonialsPage() {
               values, and dedication to each child&apos;s success.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             {parentTestimonials.map((item) => (
               <div
                 key={item.name}

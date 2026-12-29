@@ -42,21 +42,10 @@ export default function CareersPage() {
             }}
           >
             <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--accent-gold)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "20px",
-              }}
+              className="fade-in career-card"
+              style={{ borderLeft: "4px solid var(--accent-gold)" }}
             >
-              <div>
+              <div className="career-card-body">
                 <h3 style={{ fontSize: "22px", marginBottom: "8px" }}>
                   PGT Mathematics
                 </h3>
@@ -120,21 +109,10 @@ export default function CareersPage() {
               </a>
             </div>
             <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "20px",
-              }}
+              className="fade-in career-card"
+              style={{ borderLeft: "4px solid var(--primary-green)" }}
             >
-              <div>
+              <div className="career-card-body">
                 <h3 style={{ fontSize: "22px", marginBottom: "8px" }}>
                   TGT Science (Physics/Chemistry)
                 </h3>
@@ -198,21 +176,10 @@ export default function CareersPage() {
               </a>
             </div>
             <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--accent-gold)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "20px",
-              }}
+              className="fade-in career-card"
+              style={{ borderLeft: "4px solid var(--accent-gold)" }}
             >
-              <div>
+              <div className="career-card-body">
                 <h3 style={{ fontSize: "22px", marginBottom: "8px" }}>
                   PRT English Language
                 </h3>
@@ -275,21 +242,10 @@ export default function CareersPage() {
               </a>
             </div>
             <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "20px",
-              }}
+              className="fade-in career-card"
+              style={{ borderLeft: "4px solid var(--primary-green)" }}
             >
-              <div>
+              <div className="career-card-body">
                 <h3 style={{ fontSize: "22px", marginBottom: "8px" }}>
                   Physical Education Instructor
                 </h3>
@@ -352,21 +308,10 @@ export default function CareersPage() {
               </a>
             </div>
             <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--accent-gold)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: "20px",
-              }}
+              className="fade-in career-card"
+              style={{ borderLeft: "4px solid var(--accent-gold)" }}
             >
-              <div>
+              <div className="career-card-body">
                 <h3 style={{ fontSize: "22px", marginBottom: "8px" }}>
                   Administrative Staff
                 </h3>
@@ -445,16 +390,7 @@ export default function CareersPage() {
               Fill in the form below to apply for any of the open positions.
             </p>
           </div>
-          <div
-            style={{
-              maxWidth: "700px",
-              margin: "0 auto",
-              background: "var(--bg-warm)",
-              borderRadius: "20px",
-              padding: "40px",
-              boxShadow: "var(--shadow-lg)",
-            }}
-          >
+          <div className="form-card" style={{ maxWidth: "700px", margin: "0 auto" }}>
             <CareersForm />
           </div>
         </div>

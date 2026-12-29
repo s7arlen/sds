@@ -11,6 +11,7 @@
     background: #f7f7f7;
     color: #1a1a1a;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 .container {
     max-width: 1100px;
@@ -29,6 +30,7 @@
     justify-content: space-between;
     align-items: center;
     height: 76px;
+    gap: 12px;
 }
 .logo {
     display: flex;
@@ -36,16 +38,26 @@
     gap: 14px;
     text-decoration: none;
     color: var(--text-dark);
+    min-width: 0;
+}
+.logoImg {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 .logoText {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 .logoText .schoolName {
     font-family: 'Playfair Display', serif;
     font-size: 20px;
     font-weight: 700;
     color: var(--primary-green);
+    line-height: 1.15;
 }
 .logoText .schoolTagline {
     font-size: 11px;
@@ -65,16 +77,28 @@
     color: var(--text-dark);
     font-size: 14px;
     font-weight: 500;
+    white-space: nowrap;
 }
 .navCta {
     background: var(--accent-gold);
     color: var(--dark-green);
-    padding: 10px 20px;
+    padding: 10px 20px !important;
     border-radius: 6px;
-    font-weight: 600;
+    font-weight: 600 !important;
+    display: inline-block;
+}
+.mobileMenuBtn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--primary-green);
+    cursor: pointer;
+    padding: 6px;
+    flex-shrink: 0;
 }
 .hero {
-    min-height: 80vh;
+    min-height: calc(100vh - 76px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -87,6 +111,7 @@
     background: #fff;
     border-radius: 20px;
     max-width: 520px;
+    width: 100%;
     margin: 0 auto;
     padding: 40px;
     box-shadow: var(--shadow-lg);
@@ -137,4 +162,61 @@
     cursor: pointer;
     font-family: inherit;
     font-size: 14px;
+    width: 100%;
+}
+
+@media (max-width: 900px) {
+    .mobileMenuBtn {
+        display: block;
+    }
+    .navLinks {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px 24px 24px;
+        box-shadow: var(--shadow-lg);
+    }
+    .navLinksOpen {
+        display: flex;
+    }
+    .navLinks li a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    .navCta {
+        margin-top: 12px;
+        text-align: center;
+        border-bottom: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        padding: 0 18px;
+    }
+    .hero {
+        padding: 40px 16px;
+    }
+    .card {
+        padding: 28px 20px;
+    }
+    .card h1 {
+        font-size: 28px;
+    }
+    .logoImg {
+        width: 42px;
+        height: 42px;
+    }
+    .logoText .schoolName {
+        font-size: 17px;
+    }
+    .logoText .schoolTagline {
+        font-size: 9.5px;
+    }
 }

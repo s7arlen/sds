@@ -25,13 +25,7 @@ export default function ContactPage() {
 
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
-            }}
-          >
+          <div className="grid-2-top">
             <div className="fade-in">
               <div
                 className="section-label"
@@ -39,9 +33,7 @@ export default function ContactPage() {
               >
                 Get In Touch
               </div>
-              <h2 style={{ fontSize: "36px", marginBottom: "20px" }}>
-                Contact Information
-              </h2>
+              <h2 className="section-heading-lg">Contact Information</h2>
               <p
                 style={{
                   fontSize: "16px",
@@ -293,14 +285,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="fade-in">
-              <div
-                style={{
-                  background: "var(--white)",
-                  borderRadius: "20px",
-                  padding: "40px",
-                  boxShadow: "var(--shadow-lg)",
-                }}
-              >
+              <div className="form-card-white">
                 <h3 style={{ fontSize: "24px", marginBottom: "8px" }}>
                   Send Us a Message
                 </h3>
@@ -322,16 +307,7 @@ export default function ContactPage() {
       </section>
 
       <section style={{ background: "var(--white)", padding: 0 }}>
-        <div
-          style={{
-            width: "100%",
-            height: "400px",
-            background: "linear-gradient(135deg, var(--light-green), #d1e7dd)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        <div className="map-banner">
           <div style={{ textAlign: "center" }}>
             <div
               style={{

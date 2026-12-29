@@ -34,7 +34,7 @@ export default function Navbar() {
       if (key === "more") {
         e.preventDefault();
       }
-      if (window.innerWidth <= 768) {
+      if (window.innerWidth <= 960) {
         e.preventDefault();
         setOpenDropdown((prev) =>
           prev?.path === pathname && prev?.key === key

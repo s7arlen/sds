@@ -34,14 +34,7 @@ export default function AdmissionsPage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "40px",
-              marginBottom: "60px",
-            }}
-          >
+          <div className="grid-2-top" style={{ marginBottom: "60px" }}>
             <div className="fade-in">
               <h2 style={{ fontSize: "30px", marginBottom: "20px" }}>
                 Admission Guidelines
@@ -175,16 +168,7 @@ export default function AdmissionsPage() {
               shortly.
             </p>
           </div>
-          <div
-            style={{
-              maxWidth: "700px",
-              margin: "0 auto",
-              background: "var(--bg-warm)",
-              borderRadius: "20px",
-              padding: "40px",
-              boxShadow: "var(--shadow-lg)",
-            }}
-          >
+          <div className="form-card" style={{ maxWidth: "700px", margin: "0 auto" }}>
             <InquiryForm />
           </div>
         </div>

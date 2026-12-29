@@ -33,13 +33,7 @@ export default function VideosPage() {
             </p>
           </div>
 
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2,1fr)",
-              gap: "28px",
-            }}
-          >
+          <div className="grid-2-equal">
             {schoolVideos.map((video) => (
               <div
                 key={video.id}

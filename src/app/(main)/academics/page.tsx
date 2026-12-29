@@ -31,13 +31,7 @@ export default function AcademicsPage() {
               for holistic student development.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "30px",
-            }}
-          >
+          <div className="grid-3-lg">
             <div
               className="card fade-in"
               style={{ borderTop: "4px solid var(--accent-gold)" }}
@@ -215,13 +209,7 @@ export default function AcademicsPage() {
             <h2>How We Teach</h2>
             <p>Modern pedagogical approaches that go beyond rote learning.</p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-4">
             <div
               className="fade-in"
               style={{ textAlign: "center", padding: "32px 20px" }}
@@ -364,13 +352,7 @@ export default function AcademicsPage() {
               growth.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2,1fr)",
-              gap: "30px",
-            }}
-          >
+          <div className="grid-2-equal">
             <div
               className="fade-in"
               style={{

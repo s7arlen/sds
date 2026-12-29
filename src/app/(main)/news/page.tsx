@@ -48,27 +48,12 @@ export default function NewsPage() {
                 key={item.title}
                 className="fade-in news-card"
                 style={{
-                  background: "var(--white)",
-                  borderRadius: "16px",
-                  padding: "24px",
-                  display: "flex",
-                  gap: "24px",
-                  alignItems: "center",
-                  boxShadow: "var(--shadow-md)",
                   borderLeft: `4px solid ${
                     item.isNew ? "var(--accent-gold)" : "var(--primary-green)"
                   }`,
                 }}
               >
-                <div
-                  style={{
-                    width: "160px",
-                    height: "120px",
-                    borderRadius: "12px",
-                    overflow: "hidden",
-                    flexShrink: 0,
-                  }}
-                >
+                <div className="news-card-thumb">
                   <img
                     src={withBasePath(item.image)}
                     alt={item.title}
@@ -80,37 +65,9 @@ export default function NewsPage() {
                     }}
                   />
                 </div>
-                <div
-                  style={{
-                    background: "var(--primary-green)",
-                    color: "var(--white)",
-                    padding: "14px 18px",
-                    borderRadius: "12px",
-                    textAlign: "center",
-                    minWidth: "84px",
-                    flexShrink: 0,
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: "26px",
-                      fontWeight: 700,
-                      lineHeight: 1,
-                      display: "block",
-                    }}
-                  >
-                    {item.day}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      textTransform: "uppercase",
-                      letterSpacing: "1px",
-                      opacity: 0.9,
-                    }}
-                  >
-                    {item.monthYear}
-                  </span>
+                <div className="news-card-date">
+                  <span className="news-card-date-day">{item.day}</span>
+                  <span className="news-card-date-month">{item.monthYear}</span>
                 </div>
                 <div style={{ flex: 1 }}>
                   <div
@@ -164,13 +121,7 @@ export default function NewsPage() {
               also download the official 2026-27 School Calendar.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             <div
               className="card fade-in"
               style={{

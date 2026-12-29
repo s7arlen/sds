@@ -14,15 +14,10 @@ export default function HomePage() {
     <>
       {/* Hero Section */}
       <section
-        className="page-hero"
+        className="page-hero home-hero"
         id="home"
         style={{
-          position: "relative",
-          minHeight: "90vh",
-          display: "flex",
-          alignItems: "center",
           background: `linear-gradient(105deg, var(--dark-green) 0%, var(--dark-green) 45%, rgba(15,61,38,0.85) 45%, rgba(15,61,38,0.7) 100%), url('${heroBg}') center/cover`,
-          overflow: "hidden",
         }}
       >
         <div
@@ -38,18 +33,8 @@ export default function HomePage() {
             opacity: 0.3,
           }}
         ></div>
-        <div
-          className="container"
-          style={{
-            position: "relative",
-            zIndex: 2,
-            display: "grid",
-            gridTemplateColumns: "1fr 1fr",
-            gap: "60px",
-            alignItems: "center",
-          }}
-        >
-          <div style={{ color: "var(--white)", maxWidth: "600px" }}>
+        <div className="container home-hero-grid">
+          <div className="home-hero-content">
             <div
               style={{
                 display: "inline-flex",
@@ -73,29 +58,12 @@ export default function HomePage() {
               ></i>{" "}
               CBSE Affiliated · Unit of Dominic&apos;s Education Trust&reg;
             </div>
-            <h1
-              style={{
-                fontSize: "52px",
-                fontWeight: 700,
-                color: "var(--white)",
-                marginBottom: "20px",
-                lineHeight: 1.1,
-                fontFamily: "'Playfair Display',serif",
-              }}
-            >
+            <h1 className="home-hero-title">
               Where Learning{" "}
               <span style={{ color: "var(--accent-gold)" }}>Shapes</span>{" "}
               Futures
             </h1>
-            <p
-              style={{
-                fontSize: "18px",
-                lineHeight: 1.7,
-                color: "rgba(255,255,255,0.85)",
-                marginBottom: "32px",
-                fontWeight: 300,
-              }}
-            >
+            <p className="home-hero-subtitle">
               We nurture young minds with quality education, strong values, and
               life-ready skills to build confident, responsible citizens of
               tomorrow.
@@ -116,89 +84,24 @@ export default function HomePage() {
                 <i className="fas fa-play-circle"></i> Explore Our Campus
               </Link>
             </div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(3,1fr)",
-                gap: "24px",
-                marginTop: "48px",
-                paddingTop: "32px",
-                borderTop: "1px solid rgba(255,255,255,0.1)",
-              }}
-            >
+            <div className="home-hero-stats">
               <div>
-                <h3
-                  style={{
-                    fontSize: "32px",
-                    color: "var(--accent-gold)",
-                    fontWeight: 700,
-                    fontFamily: "'Inter',sans-serif",
-                  }}
-                >
-                  17+
-                </h3>
-                <p
-                  style={{
-                    fontSize: "13px",
-                    color: "rgba(255,255,255,0.7)",
-                    margin: 0,
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  Years of Experience
-                </p>
+                <h3 className="home-hero-stat-num">17+</h3>
+                <p className="home-hero-stat-label">Years of Experience</p>
               </div>
               <div>
-                <h3
-                  style={{
-                    fontSize: "32px",
-                    color: "var(--accent-gold)",
-                    fontWeight: 700,
-                    fontFamily: "'Inter',sans-serif",
-                  }}
-                >
-                  5k+
-                </h3>
-                <p
-                  style={{
-                    fontSize: "13px",
-                    color: "rgba(255,255,255,0.7)",
-                    margin: 0,
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  Happy Students
-                </p>
+                <h3 className="home-hero-stat-num">5k+</h3>
+                <p className="home-hero-stat-label">Happy Students</p>
               </div>
               <div>
-                <h3
-                  style={{
-                    fontSize: "32px",
-                    color: "var(--accent-gold)",
-                    fontWeight: 700,
-                    fontFamily: "'Inter',sans-serif",
-                  }}
-                >
-                  50+
-                </h3>
-                <p
-                  style={{
-                    fontSize: "13px",
-                    color: "rgba(255,255,255,0.7)",
-                    margin: 0,
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                  }}
-                >
-                  Professional Teachers
-                </p>
+                <h3 className="home-hero-stat-num">50+</h3>
+                <p className="home-hero-stat-label">Professional Teachers</p>
               </div>
             </div>
           </div>
           <div style={{ position: "relative" }}>
             <div
+              className="home-hero-decor"
               style={{
                 position: "absolute",
                 bottom: "-20px",
@@ -212,6 +115,7 @@ export default function HomePage() {
               }}
             ></div>
             <div
+              className="home-hero-decor"
               style={{
                 position: "absolute",
                 top: "-20px",
@@ -234,12 +138,7 @@ export default function HomePage() {
               <img
                 src={withBasePath("/uploads/campus/school-entrance.jpg")}
                 alt="St. Dominic's School Main Entrance"
-                style={{
-                  width: "100%",
-                  height: "500px",
-                  objectFit: "cover",
-                  display: "block",
-                }}
+                className="home-hero-img"
               />
             </div>
           </div>
@@ -331,13 +230,7 @@ export default function HomePage() {
               confidence, and competence for a brighter tomorrow.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-4">
             <div className="card fade-in" style={{ textAlign: "center" }}>
               <div className="card-icon" style={{ margin: "0 auto 20px" }}>
                 <i className="fas fa-chalkboard-teacher"></i>
@@ -386,14 +279,7 @@ export default function HomePage() {
       {/* About Preview */}
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "1fr 1fr",
-              gap: "60px",
-              alignItems: "center",
-            }}
-          >
+          <div className="grid-2">
             <div className="fade-in" style={{ position: "relative" }}>
               <div
                 style={{
@@ -405,27 +291,10 @@ export default function HomePage() {
                 <img
                   src={withBasePath("/uploads/campus/school-greenery.jpg")}
                   alt="St. Dominic's School Campus"
-                  style={{
-                    width: "100%",
-                    height: "420px",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
+                  className="overlap-img-main"
                 />
               </div>
-              <div
-                style={{
-                  position: "absolute",
-                  bottom: "-20px",
-                  right: "-20px",
-                  width: "180px",
-                  height: "180px",
-                  borderRadius: "16px",
-                  overflow: "hidden",
-                  border: "6px solid var(--white)",
-                  boxShadow: "var(--shadow-lg)",
-                }}
-              >
+              <div className="overlap-badge-right">
                 <img
                   src={withBasePath("/uploads/campus/about-students-1.jpg")}
                   alt="St. Dominic's Students"
@@ -440,7 +309,7 @@ export default function HomePage() {
               >
                 Get To Know Us
               </div>
-              <h2 style={{ fontSize: "38px", marginBottom: "20px" }}>
+              <h2 className="section-heading-lg">
                 A Legacy of Excellence in Education
               </h2>
               <p
@@ -505,13 +374,7 @@ export default function HomePage() {
               creativity, and spiritual growth in every student.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             <div
               className="fade-in"
               style={{
@@ -646,13 +509,7 @@ export default function HomePage() {
               student achievements on campus.
             </p>
           </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3,1fr)",
-              gap: "24px",
-            }}
-          >
+          <div className="grid-3">
             {recentNewsItems.slice(0, 3).map((item) => (
               <div
                 key={item.title}
@@ -700,16 +557,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section
-        style={{
-          background:
-            "linear-gradient(135deg, var(--primary-green), var(--dark-green))",
-          padding: "80px 0",
-          textAlign: "center",
-          position: "relative",
-          overflow: "hidden",
-        }}
-      >
+      <section className="cta-section">
         <div
           style={{
             position: "absolute",
@@ -724,13 +572,7 @@ export default function HomePage() {
           }}
         ></div>
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <h2
-            style={{
-              color: "var(--white)",
-              fontSize: "40px",
-              marginBottom: "16px",
-            }}
-          >
+          <h2 className="cta-title">
             Begin Your Child&apos;s Journey With Us
           </h2>
           <p
