@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { recentNewsItems } from "@/data/schoolContent";
+import { withBasePath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Home | St. Dominic's School CBSE - Mariashram",
 };
 
 export default function HomePage() {
+  const heroBg = withBasePath("/uploads/campus/school-greenery.jpg");
+
   return (
     <>
       {/* Hero Section */}
@@ -17,8 +21,7 @@ export default function HomePage() {
           minHeight: "90vh",
           display: "flex",
           alignItems: "center",
-          background:
-            "linear-gradient(105deg, var(--dark-green) 0%, var(--dark-green) 45%, rgba(15,61,38,0.85) 45%, rgba(15,61,38,0.7) 100%), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80') center/cover",
+          background: `linear-gradient(105deg, var(--dark-green) 0%, var(--dark-green) 45%, rgba(15,61,38,0.85) 45%, rgba(15,61,38,0.7) 100%), url('${heroBg}') center/cover`,
           overflow: "hidden",
         }}
       >
@@ -64,8 +67,11 @@ export default function HomePage() {
                 marginBottom: "24px",
               }}
             >
-              <i className="fas fa-award" style={{ color: "var(--accent-gold)" }}></i>{" "}
-              CBSE Affiliated Institution
+              <i
+                className="fas fa-award"
+                style={{ color: "var(--accent-gold)" }}
+              ></i>{" "}
+              CBSE Affiliated · Unit of Dominic&apos;s Education Trust&reg;
             </div>
             <h1
               style={{
@@ -90,10 +96,9 @@ export default function HomePage() {
                 fontWeight: 300,
               }}
             >
-              St. Dominic&apos;s School nurtures young minds with quality
-              education, strong moral values, and life-ready skills. We build
-              confident, responsible citizens guided by integrity, discipline,
-              and compassion.
+              We nurture young minds with quality education, strong values, and
+              life-ready skills to build confident, responsible citizens of
+              tomorrow.
             </p>
             <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
               <Link href="/admissions" className="btn btn-primary">
@@ -130,7 +135,7 @@ export default function HomePage() {
                     fontFamily: "'Inter',sans-serif",
                   }}
                 >
-                  25+
+                  17+
                 </h3>
                 <p
                   style={{
@@ -141,7 +146,7 @@ export default function HomePage() {
                     letterSpacing: "1px",
                   }}
                 >
-                  Years of Excellence
+                  Years of Experience
                 </p>
               </div>
               <div>
@@ -153,7 +158,7 @@ export default function HomePage() {
                     fontFamily: "'Inter',sans-serif",
                   }}
                 >
-                  2000+
+                  5k+
                 </h3>
                 <p
                   style={{
@@ -164,7 +169,7 @@ export default function HomePage() {
                     letterSpacing: "1px",
                   }}
                 >
-                  Students Enrolled
+                  Happy Students
                 </p>
               </div>
               <div>
@@ -176,7 +181,7 @@ export default function HomePage() {
                     fontFamily: "'Inter',sans-serif",
                   }}
                 >
-                  100+
+                  50+
                 </h3>
                 <p
                   style={{
@@ -187,7 +192,7 @@ export default function HomePage() {
                     letterSpacing: "1px",
                   }}
                 >
-                  Expert Faculty
+                  Professional Teachers
                 </p>
               </div>
             </div>
@@ -227,8 +232,8 @@ export default function HomePage() {
               }}
             >
               <img
-                src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80"
-                alt="Campus"
+                src={withBasePath("/uploads/campus/school-entrance.jpg")}
+                alt="St. Dominic's School Main Entrance"
                 style={{
                   width: "100%",
                   height: "500px",
@@ -320,9 +325,9 @@ export default function HomePage() {
         <div className="container">
           <div className="section-header fade-in">
             <div className="section-label">Why Choose Us</div>
-            <h2>Excellence in Every Dimension</h2>
+            <h2>Why Parents Choose Our School</h2>
             <p>
-              We don&apos;t just teach subjects — we shape character,
+              We don&apos;t just teach subjects &mdash; we shape character,
               confidence, and competence for a brighter tomorrow.
             </p>
           </div>
@@ -337,20 +342,21 @@ export default function HomePage() {
               <div className="card-icon" style={{ margin: "0 auto 20px" }}>
                 <i className="fas fa-chalkboard-teacher"></i>
               </div>
-              <h3>Expert Faculty</h3>
+              <h3>Experienced &amp; Caring Teachers</h3>
               <p>
-                Dedicated teachers with strong subject knowledge and genuine
-                care for every student&apos;s growth and discipline.
+                Our dedicated faculty guide every student with personal
+                attention, strong subject knowledge, and genuine care for growth
+                and discipline.
               </p>
             </div>
             <div className="card fade-in" style={{ textAlign: "center" }}>
               <div className="card-icon" style={{ margin: "0 auto 20px" }}>
                 <i className="fas fa-laptop-code"></i>
               </div>
-              <h3>Smart Classrooms</h3>
+              <h3>Learning Beyond Classroom</h3>
               <p>
-                Latest smart classes and audio-visual rooms that make learning
-                interactive, engaging, and effective.
+                We promote creative thinking, leadership, sports, arts, and life
+                skills to build well-rounded individuals prepared for real life.
               </p>
             </div>
             <div className="card fade-in" style={{ textAlign: "center" }}>
@@ -359,8 +365,8 @@ export default function HomePage() {
               </div>
               <h3>Sports &amp; Activities</h3>
               <p>
-                Eminent sports facilities and a wide variety of extra-curricular
-                activities for holistic development.
+                Extensive playground, indoor table tennis, school clubs, and
+                inter-school events for holistic development.
               </p>
             </div>
             <div className="card fade-in" style={{ textAlign: "center" }}>
@@ -369,8 +375,8 @@ export default function HomePage() {
               </div>
               <h3>Safe Environment</h3>
               <p>
-                Round-the-clock security, safe transport facility, and a caring
-                environment where every child matters.
+                Discipline, healthy midday meals, secure bus transportation, and
+                a caring campus where every child matters.
               </p>
             </div>
           </div>
@@ -397,8 +403,8 @@ export default function HomePage() {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80"
-                  alt="School"
+                  src={withBasePath("/uploads/campus/school-greenery.jpg")}
+                  alt="St. Dominic's School Campus"
                   style={{
                     width: "100%",
                     height: "420px",
@@ -421,8 +427,8 @@ export default function HomePage() {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80"
-                  alt="Students"
+                  src={withBasePath("/uploads/campus/about-students-1.jpg")}
+                  alt="St. Dominic's Students"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -432,7 +438,7 @@ export default function HomePage() {
                 className="section-label"
                 style={{ justifyContent: "flex-start" }}
               >
-                About Our School
+                Get To Know Us
               </div>
               <h2 style={{ fontSize: "38px", marginBottom: "20px" }}>
                 A Legacy of Excellence in Education
@@ -446,8 +452,8 @@ export default function HomePage() {
               >
                 St. Dominic&apos;s School, managed by the Dominican Fathers,
                 carries a rich legacy of dedicated service in the field of
-                education. Rooted in the noble vision of St. Dominic, we are
-                committed to nurturing young minds through quality education,
+                education. Rooted in the noble vision of St. Dominic, the school
+                is committed to nurturing young minds through quality education,
                 moral values, and holistic development.
               </p>
               <p
@@ -457,13 +463,19 @@ export default function HomePage() {
                   marginBottom: "28px",
                 }}
               >
-                Our campus is equipped with modern facilities and resources
-                designed to help students discover, develop, and use their
-                God-given talents to their fullest potential.
+                St. Dominic&apos;s School is a minority-run Catholic
+                institution, primarily established to serve Catholic students,
+                while warmly welcoming students of all communities without any
+                distinction of caste, creed, or religion.
               </p>
-              <Link href="/about" className="btn btn-outline">
-                Read Our Full Story <i className="fas fa-arrow-right"></i>
-              </Link>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+                <Link href="/about" className="btn btn-outline">
+                  Read Our Full Story <i className="fas fa-arrow-right"></i>
+                </Link>
+                <Link href="/mandatory-details" className="btn btn-primary">
+                  Mandatory Disclosure
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -490,7 +502,7 @@ export default function HomePage() {
             <h2 style={{ color: "var(--white)" }}>World-Class Facilities</h2>
             <p style={{ color: "rgba(255,255,255,0.8)" }}>
               State-of-the-art infrastructure designed to inspire learning,
-              creativity, and growth in every student.
+              creativity, and spiritual growth in every student.
             </p>
           </div>
           <div
@@ -512,8 +524,8 @@ export default function HomePage() {
             >
               <div style={{ height: "200px", overflow: "hidden" }}>
                 <img
-                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80"
-                  alt=""
+                  src={withBasePath("/uploads/facilities/computer-center.jpg")}
+                  alt="Computer Center"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -525,7 +537,7 @@ export default function HomePage() {
                     marginBottom: "8px",
                   }}
                 >
-                  Smart Classrooms
+                  The Computer Center
                 </h3>
                 <p
                   style={{
@@ -533,8 +545,8 @@ export default function HomePage() {
                     fontSize: "14px",
                   }}
                 >
-                  Digital-enabled classrooms with interactive boards and
-                  audio-visual equipment.
+                  Hands-on modern computer lab training students in coding
+                  basics, digital literacy, and responsible technology use.
                 </p>
               </div>
             </div>
@@ -550,8 +562,8 @@ export default function HomePage() {
             >
               <div style={{ height: "200px", overflow: "hidden" }}>
                 <img
-                  src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600&q=80"
-                  alt=""
+                  src={withBasePath("/uploads/facilities/library.jpg")}
+                  alt="School Library"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -563,7 +575,7 @@ export default function HomePage() {
                     marginBottom: "8px",
                   }}
                 >
-                  Science &amp; Computer Labs
+                  Library &amp; Reading Hall
                 </h3>
                 <p
                   style={{
@@ -571,8 +583,8 @@ export default function HomePage() {
                     fontSize: "14px",
                   }}
                 >
-                  Well-equipped laboratories for physics, chemistry, biology,
-                  and computer science.
+                  Well-stocked library with textbooks, reference works,
+                  storybooks, journals, and educational magazines.
                 </p>
               </div>
             </div>
@@ -588,8 +600,8 @@ export default function HomePage() {
             >
               <div style={{ height: "200px", overflow: "hidden" }}>
                 <img
-                  src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80"
-                  alt=""
+                  src={withBasePath("/uploads/facilities/sports-ground.jpg")}
+                  alt="Sports & Playground"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -601,7 +613,7 @@ export default function HomePage() {
                     marginBottom: "8px",
                   }}
                 >
-                  Sports &amp; Playground
+                  Games &amp; Sports
                 </h3>
                 <p
                   style={{
@@ -609,8 +621,8 @@ export default function HomePage() {
                     fontSize: "14px",
                   }}
                 >
-                  Spacious playground and sports facilities for cricket,
-                  football, and athletics.
+                  Extensive playground for outdoor games and an indoor facility
+                  for Table Tennis promoting teamwork and fitness.
                 </p>
               </div>
             </div>
@@ -618,6 +630,70 @@ export default function HomePage() {
           <div style={{ textAlign: "center", marginTop: "40px" }}>
             <Link href="/facilities" className="btn btn-white">
               View All Facilities <i className="fas fa-arrow-right"></i>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Latest News Preview */}
+      <section className="section" style={{ background: "var(--white)" }}>
+        <div className="container">
+          <div className="section-header fade-in">
+            <div className="section-label">Latest Updates</div>
+            <h2>Popular Events &amp; News</h2>
+            <p>
+              Highlights from recent celebrations, awareness programmes, and
+              student achievements on campus.
+            </p>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3,1fr)",
+              gap: "24px",
+            }}
+          >
+            {recentNewsItems.slice(0, 3).map((item) => (
+              <div
+                key={item.title}
+                className="card fade-in"
+                style={{ padding: 0, overflow: "hidden" }}
+              >
+                <div style={{ height: "200px", overflow: "hidden" }}>
+                  <img
+                    src={withBasePath(item.image)}
+                    alt={item.title}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                </div>
+                <div style={{ padding: "24px" }}>
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      color: "var(--accent-gold)",
+                      textTransform: "uppercase",
+                      letterSpacing: "1px",
+                    }}
+                  >
+                    {item.day} {item.monthYear}
+                  </span>
+                  <h3 style={{ fontSize: "19px", margin: "8px 0 10px" }}>
+                    {item.title}
+                  </h3>
+                  <p>{item.summary}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ textAlign: "center", marginTop: "36px" }}>
+            <Link href="/news" className="btn btn-outline">
+              All News &amp; Events <i className="fas fa-arrow-right"></i>
             </Link>
           </div>
         </div>
@@ -677,7 +753,7 @@ export default function HomePage() {
             }}
           >
             <Link href="/admissions" className="btn btn-white">
-              <i className="fas fa-file-alt"></i> Download Prospectus
+              <i className="fas fa-file-alt"></i> Admission Rules &amp; Form
             </Link>
             <Link href="/contact" className="btn btn-primary">
               <i className="fas fa-phone"></i> Contact Admissions

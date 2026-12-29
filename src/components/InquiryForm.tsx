@@ -20,20 +20,25 @@ export default function InquiryForm() {
       >
         <div className="form-group">
           <label>
-            Student&apos;s Full Name <span>*</span>
+            Student&apos;s First Name <span>*</span>
           </label>
           <input
             type="text"
             className="form-control"
-            placeholder="Enter full name"
+            placeholder="First name"
             required
           />
         </div>
         <div className="form-group">
           <label>
-            Date of Birth <span>*</span>
+            Last Name <span>*</span>
           </label>
-          <input type="date" className="form-control" required />
+          <input
+            type="text"
+            className="form-control"
+            placeholder="Last name"
+            required
+          />
         </div>
       </div>
       <div
@@ -45,18 +50,18 @@ export default function InquiryForm() {
       >
         <div className="form-group">
           <label>
-            Parent/Guardian Name <span>*</span>
+            Email Address <span>*</span>
           </label>
           <input
-            type="text"
+            type="email"
             className="form-control"
-            placeholder="Enter parent name"
+            placeholder="your@email.com"
             required
           />
         </div>
         <div className="form-group">
           <label>
-            Phone Number <span>*</span>
+            Mobile Number <span>*</span>
           </label>
           <input
             type="tel"
@@ -66,17 +71,6 @@ export default function InquiryForm() {
           />
         </div>
       </div>
-      <div className="form-group">
-        <label>
-          Email Address <span>*</span>
-        </label>
-        <input
-          type="email"
-          className="form-control"
-          placeholder="your@email.com"
-          required
-        />
-      </div>
       <div
         style={{
           display: "grid",
@@ -86,24 +80,23 @@ export default function InquiryForm() {
       >
         <div className="form-group">
           <label>
-            Grade Applying For <span>*</span>
+            Choose Class <span>*</span>
           </label>
           <select className="form-control" required defaultValue="">
-            <option value="">Select Grade</option>
+            <option value="">- Please select -</option>
+            <option>Nursery</option>
             <option>LKG</option>
             <option>UKG</option>
-            <option>Grade 1</option>
-            <option>Grade 2</option>
-            <option>Grade 3</option>
-            <option>Grade 4</option>
-            <option>Grade 5</option>
-            <option>Grade 6</option>
-            <option>Grade 7</option>
-            <option>Grade 8</option>
-            <option>Grade 9</option>
-            <option>Grade 10</option>
-            <option>Grade 11</option>
-            <option>Grade 12</option>
+            <option>First Standard</option>
+            <option>Second Standard</option>
+            <option>Third Standard</option>
+            <option>Fourth Standard</option>
+            <option>Fifth Standard</option>
+            <option>Sixth Standard</option>
+            <option>Seventh Standard</option>
+            <option>Eighth Standard</option>
+            <option>Ninth Standard</option>
+            <option>Tenth Standard</option>
           </select>
         </div>
         <div className="form-group">
@@ -123,7 +116,7 @@ export default function InquiryForm() {
         className="btn btn-primary"
         style={{ width: "100%", justifyContent: "center", padding: "16px" }}
       >
-        <i className="fas fa-paper-plane"></i> Submit Inquiry
+        <i className="fas fa-paper-plane"></i> Submit Admission Form
       </button>
     </form>
   );

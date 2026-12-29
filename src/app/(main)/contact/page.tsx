@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import { schoolInfo } from "@/data/schoolContent";
 
 export const metadata: Metadata = {
   title: "Contact Us | St. Dominic's School CBSE - Mariashram",
@@ -13,7 +14,7 @@ export default function ContactPage() {
         <div className="container">
           <h1>Contact Us</h1>
           <p>
-            We&apos;d love to hear from you. Reach out for admissions,
+            Get in touch with St. Dominic&apos;s Education Trust for admissions,
             inquiries, or feedback.
           </p>
           <div className="breadcrumb">
@@ -50,8 +51,8 @@ export default function ContactPage() {
                 }}
               >
                 Have questions about admissions, academics, or anything else?
-                Our team is here to help. Reach out through any of the channels
-                below.
+                Our team at {schoolInfo.trust} is here to help. Reach out
+                through any of the channels below.
               </p>
 
               <div
@@ -107,9 +108,9 @@ export default function ContactPage() {
                     >
                       St. Dominic&apos;s School, Mariashram,
                       <br />
-                      Badakabail, Bantwal Taluk,
+                      Badakabail, Polali, Bantwal Tq.,
                       <br />
-                      Dakshina Kannada, Karnataka - 574211
+                      Dakshina Kannada, Karnataka, India - 574219
                     </p>
                   </div>
                 </div>
@@ -148,7 +149,7 @@ export default function ContactPage() {
                         fontFamily: "'Inter',sans-serif",
                       }}
                     >
-                      Phone Numbers
+                      Phone Number
                     </h4>
                     <p
                       style={{
@@ -158,28 +159,16 @@ export default function ContactPage() {
                       }}
                     >
                       <a
-                        href="tel:+919686005158"
+                        href={`tel:${schoolInfo.phoneRaw}`}
                         style={{
                           color: "var(--primary-green)",
                           textDecoration: "none",
                           fontWeight: 500,
                         }}
                       >
-                        +91 9686005158
+                        {schoolInfo.phone}
                       </a>{" "}
-                      (Office)
-                      <br />
-                      <a
-                        href="tel:+919686005158"
-                        style={{
-                          color: "var(--primary-green)",
-                          textDecoration: "none",
-                          fontWeight: 500,
-                        }}
-                      >
-                        +91 9686005158
-                      </a>{" "}
-                      (Admissions)
+                      (Office &amp; Admissions)
                     </p>
                   </div>
                 </div>
@@ -228,25 +217,25 @@ export default function ContactPage() {
                       }}
                     >
                       <a
-                        href="mailto:dominicguzman688@gmail.com"
+                        href={`mailto:${schoolInfo.email}`}
                         style={{
                           color: "var(--primary-green)",
                           textDecoration: "none",
                           fontWeight: 500,
                         }}
                       >
-                        dominicguzman688@gmail.com
+                        {schoolInfo.email}
                       </a>
                       <br />
                       <a
-                        href="mailto:info@sdscbsebantwal.in"
+                        href={`mailto:${schoolInfo.altEmail}`}
                         style={{
                           color: "var(--primary-green)",
                           textDecoration: "none",
                           fontWeight: 500,
                         }}
                       >
-                        info@sdscbsebantwal.in
+                        {schoolInfo.altEmail}
                       </a>
                     </p>
                   </div>
@@ -295,7 +284,7 @@ export default function ContactPage() {
                         lineHeight: 1.6,
                       }}
                     >
-                      Monday - Saturday: 8:00 AM - 4:00 PM
+                      Monday - Saturday: 9:00 AM - 5:00 PM
                       <br />
                       Sunday: Closed
                     </p>
@@ -365,10 +354,10 @@ export default function ContactPage() {
               Find Us on the Map
             </h3>
             <p style={{ color: "var(--text-light)" }}>
-              St. Dominic&apos;s School, Mariashram, Badakabail, Bantwal
+              St. Dominic&apos;s School, Mariashram, Badakabail, Polali, Bantwal
             </p>
             <a
-              href="https://maps.google.com"
+              href="https://maps.google.com/?q=St.+Dominic%27s+School+Mariashram+Badakabail+Bantwal"
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline"

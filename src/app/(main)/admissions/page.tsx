@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import InquiryForm from "@/components/InquiryForm";
+import { admissionPolicies, schoolRules } from "@/data/schoolContent";
 
 export const metadata: Metadata = {
   title: "Admissions | St. Dominic's School CBSE - Mariashram",
@@ -25,187 +26,12 @@ export default function AdmissionsPage() {
       <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
           <div className="section-header fade-in">
-            <div className="section-label">Apply Now</div>
-            <h2>Admission Process 2026-27</h2>
+            <div className="section-label">Admission Guidelines</div>
+            <h2>Admission Policy &amp; Requirements</h2>
             <p>
-              Simple, transparent, and welcoming process for every aspiring
-              student.
+              Official admission guidelines for St. Dominic&apos;s School,
+              Mariashram, Badakabail.
             </p>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4,1fr)",
-              gap: "20px",
-              marginBottom: "60px",
-            }}
-          >
-            <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px 24px",
-                textAlign: "center",
-                boxShadow: "var(--shadow-md)",
-                position: "relative",
-              }}
-            >
-              <div
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  background: "var(--accent-gold)",
-                  color: "var(--dark-green)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  fontSize: "20px",
-                  margin: "0 auto 16px",
-                }}
-              >
-                1
-              </div>
-              <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>Inquiry</h3>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: "var(--text-light)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Visit our campus or contact the admissions office to learn about
-                programs and eligibility.
-              </p>
-            </div>
-            <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px 24px",
-                textAlign: "center",
-                boxShadow: "var(--shadow-md)",
-                position: "relative",
-              }}
-            >
-              <div
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  background: "var(--accent-gold)",
-                  color: "var(--dark-green)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  fontSize: "20px",
-                  margin: "0 auto 16px",
-                }}
-              >
-                2
-              </div>
-              <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>
-                Application
-              </h3>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: "var(--text-light)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Fill out the application form online or offline and submit
-                required documents.
-              </p>
-            </div>
-            <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px 24px",
-                textAlign: "center",
-                boxShadow: "var(--shadow-md)",
-                position: "relative",
-              }}
-            >
-              <div
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  background: "var(--accent-gold)",
-                  color: "var(--dark-green)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  fontSize: "20px",
-                  margin: "0 auto 16px",
-                }}
-              >
-                3
-              </div>
-              <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>
-                Interaction
-              </h3>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: "var(--text-light)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Student and parent interaction with the principal to understand
-                expectations.
-              </p>
-            </div>
-            <div
-              className="fade-in"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "32px 24px",
-                textAlign: "center",
-                boxShadow: "var(--shadow-md)",
-                position: "relative",
-              }}
-            >
-              <div
-                style={{
-                  width: "50px",
-                  height: "50px",
-                  background: "var(--accent-gold)",
-                  color: "var(--dark-green)",
-                  borderRadius: "50%",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontWeight: 700,
-                  fontSize: "20px",
-                  margin: "0 auto 16px",
-                }}
-              >
-                4
-              </div>
-              <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>
-                Enrollment
-              </h3>
-              <p
-                style={{
-                  fontSize: "14px",
-                  color: "var(--text-light)",
-                  lineHeight: 1.6,
-                }}
-              >
-                Complete fee payment and receive admission confirmation and
-                welcome kit.
-              </p>
-            </div>
           </div>
 
           <div
@@ -213,140 +39,55 @@ export default function AdmissionsPage() {
               display: "grid",
               gridTemplateColumns: "1fr 1fr",
               gap: "40px",
+              marginBottom: "60px",
             }}
           >
             <div className="fade-in">
-              <h2 style={{ fontSize: "32px", marginBottom: "24px" }}>
-                Eligibility Criteria
+              <h2 style={{ fontSize: "30px", marginBottom: "20px" }}>
+                Admission Guidelines
               </h2>
               <div
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: "16px",
+                  gap: "14px",
                 }}
               >
-                <div
-                  style={{
-                    background: "var(--white)",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    borderLeft: "4px solid var(--accent-gold)",
-                  }}
-                >
-                  <h4
+                {admissionPolicies.map((policy, idx) => (
+                  <div
+                    key={idx}
                     style={{
-                      fontSize: "16px",
-                      marginBottom: "6px",
-                      fontFamily: "'Inter',sans-serif",
+                      background: "var(--white)",
+                      borderRadius: "12px",
+                      padding: "18px 20px",
+                      borderLeft: "4px solid var(--accent-gold)",
+                      boxShadow: "var(--shadow-sm)",
                     }}
                   >
-                    <i
-                      className="fas fa-check-circle"
+                    <p
                       style={{
-                        color: "var(--primary-green)",
-                        marginRight: "8px",
+                        fontSize: "14px",
+                        color: "var(--text-body)",
+                        lineHeight: 1.65,
                       }}
-                    ></i>
-                    Pre-Primary (LKG)
-                  </h4>
-                  <p style={{ fontSize: "14px", color: "var(--text-light)" }}>
-                    Child must be 3+ years of age as of June 1st of the academic
-                    year.
-                  </p>
-                </div>
-                <div
-                  style={{
-                    background: "var(--white)",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    borderLeft: "4px solid var(--accent-gold)",
-                  }}
-                >
-                  <h4
-                    style={{
-                      fontSize: "16px",
-                      marginBottom: "6px",
-                      fontFamily: "'Inter',sans-serif",
-                    }}
-                  >
-                    <i
-                      className="fas fa-check-circle"
-                      style={{
-                        color: "var(--primary-green)",
-                        marginRight: "8px",
-                      }}
-                    ></i>
-                    UKG &amp; Primary
-                  </h4>
-                  <p style={{ fontSize: "14px", color: "var(--text-light)" }}>
-                    Completion of previous grade from a recognized school.
-                    Transfer certificate required.
-                  </p>
-                </div>
-                <div
-                  style={{
-                    background: "var(--white)",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    borderLeft: "4px solid var(--accent-gold)",
-                  }}
-                >
-                  <h4
-                    style={{
-                      fontSize: "16px",
-                      marginBottom: "6px",
-                      fontFamily: "'Inter',sans-serif",
-                    }}
-                  >
-                    <i
-                      className="fas fa-check-circle"
-                      style={{
-                        color: "var(--primary-green)",
-                        marginRight: "8px",
-                      }}
-                    ></i>
-                    Middle &amp; Secondary
-                  </h4>
-                  <p style={{ fontSize: "14px", color: "var(--text-light)" }}>
-                    Previous school records, transfer certificate, and entrance
-                    assessment for certain grades.
-                  </p>
-                </div>
-                <div
-                  style={{
-                    background: "var(--white)",
-                    borderRadius: "12px",
-                    padding: "20px",
-                    borderLeft: "4px solid var(--accent-gold)",
-                  }}
-                >
-                  <h4
-                    style={{
-                      fontSize: "16px",
-                      marginBottom: "6px",
-                      fontFamily: "'Inter',sans-serif",
-                    }}
-                  >
-                    <i
-                      className="fas fa-check-circle"
-                      style={{
-                        color: "var(--primary-green)",
-                        marginRight: "8px",
-                      }}
-                    ></i>
-                    Senior Secondary (11-12)
-                  </h4>
-                  <p style={{ fontSize: "14px", color: "var(--text-light)" }}>
-                    Grade 10 pass certificate from CBSE or recognized board.
-                    Stream selection based on merit.
-                  </p>
-                </div>
+                    >
+                      <i
+                        className="fas fa-check-circle"
+                        style={{
+                          color: "var(--primary-green)",
+                          marginRight: "8px",
+                        }}
+                      ></i>
+                      {policy}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
+
             <div className="fade-in">
-              <h2 style={{ fontSize: "32px", marginBottom: "24px" }}>
-                Required Documents
+              <h2 style={{ fontSize: "30px", marginBottom: "20px" }}>
+                School Rules &amp; Code of Conduct
               </h2>
               <div
                 style={{
@@ -356,127 +97,21 @@ export default function AdmissionsPage() {
                   boxShadow: "var(--shadow-md)",
                 }}
               >
-                <ul
+                <ol
                   style={{
-                    listStyle: "none",
+                    paddingLeft: "20px",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "14px",
+                    gap: "12px",
+                    fontSize: "14px",
+                    color: "var(--text-body)",
+                    lineHeight: 1.65,
                   }}
                 >
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Birth Certificate (Original + 2 copies)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Aadhaar Card (Student &amp; Parent)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Passport Size Photographs (4 copies)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Transfer Certificate (if applicable)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Previous School Report Cards
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Caste Certificate (if applicable)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Migration Certificate (for interstate transfers)
-                  </li>
-                  <li
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "12px",
-                      fontSize: "15px",
-                    }}
-                  >
-                    <i
-                      className="fas fa-file-alt"
-                      style={{ color: "var(--accent-gold)", width: "20px" }}
-                    ></i>{" "}
-                    Baptism Certificate (for Catholic students)
-                  </li>
-                </ul>
+                  {schoolRules.map((rule, idx) => (
+                    <li key={idx}>{rule}</li>
+                  ))}
+                </ol>
               </div>
               <div
                 style={{
@@ -501,13 +136,25 @@ export default function AdmissionsPage() {
                   ></i>{" "}
                   Admissions are open for Academic Year 2026-27
                 </p>
-                <a
-                  href="#inquiry"
-                  className="btn btn-primary"
-                  style={{ marginTop: "8px" }}
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: "12px",
+                    flexWrap: "wrap",
+                    marginTop: "10px",
+                  }}
                 >
-                  Apply Online Now
-                </a>
+                  <a href="#inquiry" className="btn btn-primary">
+                    Apply Online Now
+                  </a>
+                  <Link
+                    href="/mandatory-details/fee-structure"
+                    className="btn btn-white"
+                  >
+                    Fee Structure PDF
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -522,10 +169,10 @@ export default function AdmissionsPage() {
         <div className="container">
           <div className="section-header fade-in">
             <div className="section-label">Get Started</div>
-            <h2>Online Admission Inquiry</h2>
+            <h2>Admission Form</h2>
             <p>
               Fill in your details and our admissions team will contact you
-              within 24 hours.
+              shortly.
             </p>
           </div>
           <div

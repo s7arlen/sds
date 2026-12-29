@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { recentNewsItems } from "@/data/schoolContent";
+import { withBasePath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "News & Events | St. Dominic's School CBSE - Mariashram",
@@ -26,9 +28,10 @@ export default function NewsPage() {
         <div className="container">
           <div className="section-header fade-in">
             <div className="section-label">Latest Updates</div>
-            <h2>Recent News</h2>
+            <h2>Recent News &amp; School Programmes</h2>
             <p>
-              Important announcements and milestones from our school community.
+              Important announcements, awareness sessions, and celebrations from
+              our school community.
             </p>
           </div>
           <div
@@ -36,352 +39,117 @@ export default function NewsPage() {
               display: "flex",
               flexDirection: "column",
               gap: "20px",
-              maxWidth: "900px",
+              maxWidth: "960px",
               margin: "0 auto",
             }}
           >
-            <div
-              className="fade-in news-card"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "28px",
-                display: "flex",
-                gap: "24px",
-                alignItems: "flex-start",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--accent-gold)",
-              }}
-            >
+            {recentNewsItems.map((item) => (
               <div
+                key={item.title}
+                className="fade-in news-card"
                 style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  minWidth: "80px",
-                  flexShrink: 0,
+                  background: "var(--white)",
+                  borderRadius: "16px",
+                  padding: "24px",
+                  display: "flex",
+                  gap: "24px",
+                  alignItems: "center",
+                  boxShadow: "var(--shadow-md)",
+                  borderLeft: `4px solid ${
+                    item.isNew ? "var(--accent-gold)" : "var(--primary-green)"
+                  }`,
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    display: "block",
-                  }}
-                >
-                  31
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                    opacity: 0.9,
-                  }}
-                >
-                  Mar 2026
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
                 <div
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "10px",
-                    marginBottom: "8px",
+                    width: "160px",
+                    height: "120px",
+                    borderRadius: "12px",
+                    overflow: "hidden",
+                    flexShrink: 0,
+                  }}
+                >
+                  <img
+                    src={withBasePath(item.image)}
+                    alt={item.title}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                </div>
+                <div
+                  style={{
+                    background: "var(--primary-green)",
+                    color: "var(--white)",
+                    padding: "14px 18px",
+                    borderRadius: "12px",
+                    textAlign: "center",
+                    minWidth: "84px",
+                    flexShrink: 0,
                   }}
                 >
                   <span
                     style={{
-                      background: "var(--accent-gold-light)",
-                      color: "var(--dark-green)",
-                      padding: "4px 12px",
-                      borderRadius: "4px",
-                      fontSize: "12px",
+                      fontSize: "26px",
                       fontWeight: 700,
+                      lineHeight: 1,
+                      display: "block",
                     }}
                   >
-                    NEW
+                    {item.day}
                   </span>
-                  <h3 style={{ fontSize: "20px" }}>
-                    Grand Opening: PowerPlay Summer Camp 2026
-                  </h3>
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      textTransform: "uppercase",
+                      letterSpacing: "1px",
+                      opacity: 0.9,
+                    }}
+                  >
+                    {item.monthYear}
+                  </span>
                 </div>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-body)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  We are thrilled to announce the grand opening of our annual
-                  PowerPlay Summer Camp for 2026. The camp features exciting
-                  activities including sports coaching, arts &amp; crafts
-                  workshops, adventure trails, and STEM learning programs.
-                  Registrations are now open for all students from Grades 1 to
-                  10.
-                </p>
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "10px",
+                      marginBottom: "8px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {item.isNew && (
+                      <span
+                        style={{
+                          background: "var(--accent-gold-light)",
+                          color: "var(--dark-green)",
+                          padding: "4px 12px",
+                          borderRadius: "4px",
+                          fontSize: "12px",
+                          fontWeight: 700,
+                        }}
+                      >
+                        NEW
+                      </span>
+                    )}
+                    <h3 style={{ fontSize: "20px" }}>{item.title}</h3>
+                  </div>
+                  <p
+                    style={{
+                      fontSize: "15px",
+                      color: "var(--text-body)",
+                      lineHeight: 1.7,
+                    }}
+                  >
+                    {item.summary}
+                  </p>
+                </div>
               </div>
-            </div>
-            <div
-              className="fade-in news-card"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "28px",
-                display: "flex",
-                gap: "24px",
-                alignItems: "flex-start",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  minWidth: "80px",
-                  flexShrink: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    display: "block",
-                  }}
-                >
-                  31
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                    opacity: 0.9,
-                  }}
-                >
-                  Mar 2026
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <h3 style={{ fontSize: "20px", marginBottom: "8px" }}>
-                  Indoor Kids Play Zone &amp; Math&apos;s Park Unveiled
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-body)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  St. Dominic&apos;s proudly unveils two new facilities — a
-                  state-of-the-art Indoor Kids Play Zone for our youngest
-                  learners and an interactive Math&apos;s Park that makes
-                  mathematics fun and tangible. These additions reinforce our
-                  commitment to experiential learning and child-friendly
-                  infrastructure.
-                </p>
-              </div>
-            </div>
-            <div
-              className="fade-in news-card"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "28px",
-                display: "flex",
-                gap: "24px",
-                alignItems: "flex-start",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  minWidth: "80px",
-                  flexShrink: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    display: "block",
-                  }}
-                >
-                  07
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                    opacity: 0.9,
-                  }}
-                >
-                  Mar 2026
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <h3 style={{ fontSize: "20px", marginBottom: "8px" }}>
-                  Pre-Primary Graduation Day &amp; Grandparents Day 2K26
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-body)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  A heartwarming celebration where our little graduates donned
-                  their caps and gowns, and grandparents were honored with
-                  special performances by the children. The event highlighted
-                  the strong bond between generations and the school&apos;s
-                  family-oriented culture.
-                </p>
-              </div>
-            </div>
-            <div
-              className="fade-in news-card"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "28px",
-                display: "flex",
-                gap: "24px",
-                alignItems: "flex-start",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  minWidth: "80px",
-                  flexShrink: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    display: "block",
-                  }}
-                >
-                  14
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                    opacity: 0.9,
-                  }}
-                >
-                  Feb 2026
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <h3 style={{ fontSize: "20px", marginBottom: "8px" }}>
-                  Website Launch: A Leap into Digital Innovation
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-body)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  St. Dominic&apos;s School officially launched its new digital
-                  platform, marking a significant step toward modern
-                  communication with parents, students, and the broader
-                  community. The website features online admissions, event
-                  updates, and a parent portal.
-                </p>
-              </div>
-            </div>
-            <div
-              className="fade-in news-card"
-              style={{
-                background: "var(--white)",
-                borderRadius: "16px",
-                padding: "28px",
-                display: "flex",
-                gap: "24px",
-                alignItems: "flex-start",
-                boxShadow: "var(--shadow-md)",
-                borderLeft: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "16px 20px",
-                  borderRadius: "12px",
-                  textAlign: "center",
-                  minWidth: "80px",
-                  flexShrink: 0,
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "28px",
-                    fontWeight: 700,
-                    lineHeight: 1,
-                    display: "block",
-                  }}
-                >
-                  13
-                </span>
-                <span
-                  style={{
-                    fontSize: "12px",
-                    textTransform: "uppercase",
-                    letterSpacing: "1px",
-                    opacity: 0.9,
-                  }}
-                >
-                  Feb 2026
-                </span>
-              </div>
-              <div style={{ flex: 1 }}>
-                <h3 style={{ fontSize: "20px", marginBottom: "8px" }}>
-                  Farewell: A Heartfelt Tribute to the Class of 2026
-                </h3>
-                <p
-                  style={{
-                    fontSize: "15px",
-                    color: "var(--text-body)",
-                    lineHeight: 1.7,
-                  }}
-                >
-                  An emotional farewell ceremony was held for our outgoing Grade
-                  12 students. The event featured speeches, cultural
-                  performances, and the traditional lamp-lighting ceremony. We
-                  wish our graduates success in all their future endeavors.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -390,8 +158,11 @@ export default function NewsPage() {
         <div className="container">
           <div className="section-header fade-in">
             <div className="section-label">Mark Your Calendar</div>
-            <h2>Upcoming Events</h2>
-            <p>Exciting events and activities planned for the coming months.</p>
+            <h2>Annual Events &amp; Calendar</h2>
+            <p>
+              Key milestones and celebrations across our academic year. You can
+              also download the official 2026-27 School Calendar.
+            </p>
           </div>
           <div
             style={{
@@ -423,7 +194,7 @@ export default function NewsPage() {
                     display: "block",
                   }}
                 >
-                  15
+                  26
                 </span>
                 <span
                   style={{
@@ -432,13 +203,13 @@ export default function NewsPage() {
                     letterSpacing: "2px",
                   }}
                 >
-                  June 2026
+                  January
                 </span>
               </div>
-              <h3>School Reopening Ceremony</h3>
+              <h3>Republic Day Celebration</h3>
               <p style={{ marginBottom: "16px" }}>
-                Welcome back students for the new academic year 2026-27 with a
-                grand opening ceremony and cultural program.
+                Celebrating the spirit of democracy with flag hoisting, march
+                past, and patriotic cultural presentations.
               </p>
               <span
                 style={{
@@ -477,7 +248,7 @@ export default function NewsPage() {
                     display: "block",
                   }}
                 >
-                  22
+                  08
                 </span>
                 <span
                   style={{
@@ -486,13 +257,13 @@ export default function NewsPage() {
                     letterSpacing: "2px",
                   }}
                 >
-                  June 2026
+                  August
                 </span>
               </div>
-              <h3>Parent-Teacher Meeting</h3>
+              <h3>Feast of St. Dominic &amp; Manager&apos;s Day</h3>
               <p style={{ marginBottom: "16px" }}>
-                First PTM of the academic year for all classes. Parents are
-                encouraged to discuss their child&apos;s progress with teachers.
+                Honouring our patron St. Dominic de Guzman and celebrating
+                Manager&apos;s Day with gratitude and fellowship.
               </p>
               <span
                 style={{
@@ -505,7 +276,7 @@ export default function NewsPage() {
                   fontWeight: 700,
                 }}
               >
-                SCHEDULED
+                ANNUAL
               </span>
             </div>
             <div
@@ -531,7 +302,7 @@ export default function NewsPage() {
                     display: "block",
                   }}
                 >
-                  05
+                  2026-27
                 </span>
                 <span
                   style={{
@@ -540,190 +311,20 @@ export default function NewsPage() {
                     letterSpacing: "2px",
                   }}
                 >
-                  July 2026
+                  Calendar
                 </span>
               </div>
-              <h3>Inter-House Sports Competition</h3>
+              <h3>Full Academic Calendar</h3>
               <p style={{ marginBottom: "16px" }}>
-                Annual sports meet featuring track and field events, team
-                sports, and athletic competitions between houses.
+                View all scheduled exams, holidays, PTA interfaces, and
+                celebrations for 2026-27.
               </p>
-              <span
-                style={{
-                  display: "inline-block",
-                  background: "var(--accent-gold-light)",
-                  color: "var(--dark-green)",
-                  padding: "4px 12px",
-                  borderRadius: "4px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                }}
+              <Link
+                href="/mandatory-details/school-calendar-2026-27"
+                className="btn btn-outline"
               >
-                UPCOMING
-              </span>
-            </div>
-            <div
-              className="card fade-in"
-              style={{
-                textAlign: "center",
-                borderTop: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--dark-green)",
-                  color: "var(--white)",
-                  padding: "20px",
-                  margin: "-32px -32px 20px -32px",
-                  borderRadius: "16px 16px 0 0",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "36px",
-                    fontWeight: 700,
-                    display: "block",
-                  }}
-                >
-                  15
-                </span>
-                <span
-                  style={{
-                    fontSize: "14px",
-                    textTransform: "uppercase",
-                    letterSpacing: "2px",
-                  }}
-                >
-                  Aug 2026
-                </span>
-              </div>
-              <h3>Independence Day Celebration</h3>
-              <p style={{ marginBottom: "16px" }}>
-                Patriotic cultural program, flag hoisting ceremony, and
-                inter-house competitions to celebrate India&apos;s independence.
-              </p>
-              <span
-                style={{
-                  display: "inline-block",
-                  background: "var(--light-green)",
-                  color: "var(--primary-green)",
-                  padding: "4px 12px",
-                  borderRadius: "4px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                }}
-              >
-                SCHEDULED
-              </span>
-            </div>
-            <div
-              className="card fade-in"
-              style={{
-                textAlign: "center",
-                borderTop: "4px solid var(--accent-gold)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--primary-green)",
-                  color: "var(--white)",
-                  padding: "20px",
-                  margin: "-32px -32px 20px -32px",
-                  borderRadius: "16px 16px 0 0",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "36px",
-                    fontWeight: 700,
-                    display: "block",
-                  }}
-                >
-                  05
-                </span>
-                <span
-                  style={{
-                    fontSize: "14px",
-                    textTransform: "uppercase",
-                    letterSpacing: "2px",
-                  }}
-                >
-                  Sep 2026
-                </span>
-              </div>
-              <h3>Teachers&apos; Day Celebration</h3>
-              <p style={{ marginBottom: "16px" }}>
-                Students express gratitude to their mentors through
-                performances, speeches, and heartfelt tributes on Teachers&apos;
-                Day.
-              </p>
-              <span
-                style={{
-                  display: "inline-block",
-                  background: "var(--accent-gold-light)",
-                  color: "var(--dark-green)",
-                  padding: "4px 12px",
-                  borderRadius: "4px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                }}
-              >
-                UPCOMING
-              </span>
-            </div>
-            <div
-              className="card fade-in"
-              style={{
-                textAlign: "center",
-                borderTop: "4px solid var(--primary-green)",
-              }}
-            >
-              <div
-                style={{
-                  background: "var(--dark-green)",
-                  color: "var(--white)",
-                  padding: "20px",
-                  margin: "-32px -32px 20px -32px",
-                  borderRadius: "16px 16px 0 0",
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: "36px",
-                    fontWeight: 700,
-                    display: "block",
-                  }}
-                >
-                  15
-                </span>
-                <span
-                  style={{
-                    fontSize: "14px",
-                    textTransform: "uppercase",
-                    letterSpacing: "2px",
-                  }}
-                >
-                  Nov 2026
-                </span>
-              </div>
-              <h3>Annual Day &amp; Prize Distribution</h3>
-              <p style={{ marginBottom: "16px" }}>
-                The grandest event of the year celebrating academic and
-                co-curricular achievements with cultural performances.
-              </p>
-              <span
-                style={{
-                  display: "inline-block",
-                  background: "var(--light-green)",
-                  color: "var(--primary-green)",
-                  padding: "4px 12px",
-                  borderRadius: "4px",
-                  fontSize: "12px",
-                  fontWeight: 700,
-                }}
-              >
-                SCHEDULED
-              </span>
+                View Calendar PDF
+              </Link>
             </div>
           </div>
         </div>

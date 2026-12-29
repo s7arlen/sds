@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { chairmanMessage, managerMessage, principalMessage } from "@/data/schoolContent";
+import { withBasePath } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "About Us | St. Dominic's School CBSE - Mariashram",
@@ -36,10 +38,10 @@ export default function AboutPage() {
                 className="section-label"
                 style={{ justifyContent: "flex-start" }}
               >
-                Our Story
+                Guaranteed &amp; Certified
               </div>
               <h2 style={{ fontSize: "38px", marginBottom: "20px" }}>
-                Rooted in Faith, Committed to Excellence
+                Welcome to St. Dominic&apos;s School
               </h2>
               <p
                 style={{
@@ -48,11 +50,13 @@ export default function AboutPage() {
                   marginBottom: "16px",
                 }}
               >
-                St. Dominic&apos;s School was established under the patronage of
-                St. Dominic de Guzman, the founder of the Order of Preachers
-                (Dominicans). Managed by the Dominican Fathers, the school has
-                grown from a modest beginning into one of the most respected
-                CBSE-affiliated institutions in the Bantwal region.
+                St. Dominic&apos;s School, run by the Dominicans, has a legacy
+                of service to the cause of education. Those students who study
+                under the shadow of St. Dominic are prepared to serve the
+                country in different capacities. It offers various facilities so
+                students can make proper use of the many talents God has given
+                them and prepare as full-fledged persons to serve God and
+                humankind.
               </p>
               <p
                 style={{
@@ -61,11 +65,9 @@ export default function AboutPage() {
                   marginBottom: "16px",
                 }}
               >
-                Our mission is to provide quality education that nurtures not
-                just academic excellence, but also moral integrity, spiritual
-                growth, and social responsibility. We believe every child is a
-                unique gift, and our role is to help them discover and develop
-                their potential.
+                St. Dominic&apos;s School is a minority-run Catholic institution
+                primarily for Catholic students; however, the school also
+                accepts students of all communities without any distinction.
               </p>
               <p
                 style={{
@@ -74,10 +76,10 @@ export default function AboutPage() {
                   marginBottom: "24px",
                 }}
               >
-                As a minority-run Catholic institution, we primarily serve
-                Catholic students while warmly welcoming children of all
-                communities, castes, and creeds in the spirit of inclusiveness
-                and harmony.
+                We adopt the most modern methods of teaching and lay equal
+                emphasis on the values and traditions of the Indian system of
+                learning, focusing on the overall development of children and
+                fostering harmony and interaction between teacher and student.
               </p>
               <div style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
                 <div style={{ textAlign: "center" }}>
@@ -88,7 +90,7 @@ export default function AboutPage() {
                       fontFamily: "'Inter',sans-serif",
                     }}
                   >
-                    25+
+                    17+
                   </h3>
                   <p style={{ fontSize: "13px", color: "var(--text-light)" }}>
                     Years of Service
@@ -103,7 +105,7 @@ export default function AboutPage() {
                       fontFamily: "'Inter',sans-serif",
                     }}
                   >
-                    2000+
+                    1,000+
                   </h3>
                   <p style={{ fontSize: "13px", color: "var(--text-light)" }}>
                     Students
@@ -118,10 +120,10 @@ export default function AboutPage() {
                       fontFamily: "'Inter',sans-serif",
                     }}
                   >
-                    100+
+                    50+
                   </h3>
                   <p style={{ fontSize: "13px", color: "var(--text-light)" }}>
-                    Faculty Members
+                    Faculty &amp; Staff
                   </p>
                 </div>
                 <div style={{ width: "1px", background: "#e5e7eb" }}></div>
@@ -133,10 +135,10 @@ export default function AboutPage() {
                       fontFamily: "'Inter',sans-serif",
                     }}
                   >
-                    50+
+                    30+
                   </h3>
                   <p style={{ fontSize: "13px", color: "var(--text-light)" }}>
-                    Classrooms
+                    Learning Spaces
                   </p>
                 </div>
               </div>
@@ -150,8 +152,8 @@ export default function AboutPage() {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80"
-                  alt="School Building"
+                  src={withBasePath("/uploads/campus/school-greenery.jpg")}
+                  alt="St. Dominic's School Campus"
                   style={{
                     width: "100%",
                     height: "450px",
@@ -174,8 +176,8 @@ export default function AboutPage() {
                 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80"
-                  alt="Classroom"
+                  src={withBasePath("/uploads/campus/about-students-2.jpg")}
+                  alt="Students at St. Dominic's"
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -184,7 +186,157 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Our Patron & Crest */}
       <section className="section" style={{ background: "var(--white)" }}>
+        <div className="container">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "340px 1fr",
+              gap: "48px",
+              alignItems: "center",
+              marginBottom: "64px",
+            }}
+          >
+            <div
+              className="fade-in"
+              style={{
+                background: "var(--bg-warm)",
+                borderRadius: "20px",
+                padding: "32px",
+                textAlign: "center",
+                boxShadow: "var(--shadow-md)",
+                borderTop: "4px solid var(--accent-gold)",
+              }}
+            >
+              <img
+                src={withBasePath("/uploads/campus/st-dominic-patron.png")}
+                alt="St. Dominic de Guzman"
+                style={{
+                  width: "220px",
+                  height: "220px",
+                  objectFit: "contain",
+                  margin: "0 auto 16px",
+                  display: "block",
+                }}
+              />
+              <h3 style={{ fontSize: "20px", marginBottom: "6px" }}>
+                St. Dominic de Guzman
+              </h3>
+              <p style={{ fontSize: "13px", color: "var(--text-light)" }}>
+                Patron &amp; Guiding Model
+              </p>
+            </div>
+            <div className="fade-in">
+              <div
+                className="section-label"
+                style={{ justifyContent: "flex-start" }}
+              >
+                Our Patron
+              </div>
+              <h2 style={{ fontSize: "34px", marginBottom: "16px" }}>
+                St. Dominic de Guzman
+              </h2>
+              <p
+                style={{
+                  fontSize: "16px",
+                  lineHeight: 1.8,
+                  marginBottom: "14px",
+                }}
+              >
+                Born in 12th-century Spain, St. Dominic de Guzman was the noble
+                heir to the throne of Felix de Guzman. Surrounded by wealth and
+                privilege, he chose a life of service over luxury, moved by a
+                deep spirit of faith and ardent love for humanity.
+              </p>
+              <p
+                style={{
+                  fontSize: "16px",
+                  lineHeight: 1.8,
+                  marginBottom: "14px",
+                }}
+              >
+                Inspired by the Gospel, St. Dominic founded the{" "}
+                <strong>Order of Preachers (Dominicans)</strong> and dedicated
+                his life to spreading the Word of God, uplifting the poor,
+                caring for the sick, and bringing hope to the downtrodden.
+              </p>
+              <p style={{ fontSize: "16px", lineHeight: 1.8 }}>
+                At St. Dominic&apos;s School, his life of humility, purity,
+                sacrifice, truth, and compassion guides our mission of forming
+                young minds that are intellectually strong, morally upright, and
+                socially responsible.
+              </p>
+            </div>
+          </div>
+
+          <div
+            className="fade-in"
+            style={{
+              background:
+                "linear-gradient(135deg, var(--dark-green), var(--primary-green))",
+              color: "var(--white)",
+              borderRadius: "20px",
+              padding: "40px",
+              display: "grid",
+              gridTemplateColumns: "160px 1fr",
+              gap: "32px",
+              alignItems: "center",
+            }}
+          >
+            <img
+              src={withBasePath("/logo.png")}
+              alt="St. Dominic's School Crest"
+              style={{
+                width: "140px",
+                height: "140px",
+                borderRadius: "50%",
+                background: "#fff",
+                padding: "8px",
+                border: "4px solid var(--accent-gold)",
+                objectFit: "contain",
+              }}
+            />
+            <div>
+              <span
+                style={{
+                  color: "var(--accent-gold)",
+                  fontSize: "13px",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "2px",
+                }}
+              >
+                The School Crest &amp; Motto
+              </span>
+              <h3
+                style={{
+                  color: "var(--white)",
+                  fontSize: "28px",
+                  margin: "8px 0 12px",
+                }}
+              >
+                &ldquo;VERITAS VOS LIBERABIT&rdquo; &mdash; Truth Will Liberate
+                You
+              </h3>
+              <p
+                style={{
+                  color: "rgba(255,255,255,0.85)",
+                  fontSize: "15px",
+                  lineHeight: 1.75,
+                }}
+              >
+                The School Crest reflects the core values, vision, and mission
+                of our institution. Together with our Latin motto{" "}
+                <em>Veritas Vos Liberabit</em>, it inspires every student to
+                pursue excellence in learning, character, and service.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: "var(--bg-warm)" }}>
         <div className="container">
           <div className="section-header fade-in">
             <div className="section-label">Our Foundation</div>
@@ -210,9 +362,10 @@ export default function AboutPage() {
               </div>
               <h3>Our Vision</h3>
               <p>
-                To be a center of excellence in education that forms young minds
-                into responsible, compassionate, and spiritually grounded leaders
-                who serve God and humanity with integrity and purpose.
+                To nurture the students with the core values of our school
+                &mdash; truthfulness, honesty, integrity, respect, tolerance,
+                and equality &mdash; as accomplished individuals with a sense of
+                fairness and justice to become responsible global citizens.
               </p>
             </div>
             <div
@@ -224,10 +377,11 @@ export default function AboutPage() {
               </div>
               <h3>Our Mission</h3>
               <p>
-                To provide a holistic education that blends academic rigor with
-                moral values, creative expression, physical fitness, and social
-                awareness — empowering every student to reach their full
-                potential.
+                To discover the child by providing an innovative and
+                value-added learning environment which optimises all-round
+                development at different levels of life and empowers students to
+                respond proactively to concerns and conflicts with confidence
+                and courage.
               </p>
             </div>
             <div
@@ -237,10 +391,10 @@ export default function AboutPage() {
               <div className="card-icon">
                 <i className="fas fa-heart"></i>
               </div>
-              <h3>Our Values</h3>
+              <h3>Our Core Values</h3>
               <p>
-                Faith, Integrity, Compassion, Excellence, Discipline, and
-                Service. These core values are woven into every lesson,
+                Truthfulness, Honesty, Integrity, Respect, Tolerance, and
+                Equality. These core values are woven into every lesson,
                 activity, and interaction at St. Dominic&apos;s School.
               </p>
             </div>
@@ -248,11 +402,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" style={{ background: "var(--bg-warm)" }}>
+      <section className="section" style={{ background: "var(--white)" }}>
         <div className="container">
           <div className="section-header fade-in">
-            <div className="section-label">Leadership</div>
-            <h2>Our Management</h2>
+            <div className="section-label">Leadership &amp; Team</div>
+            <h2>Our Management &amp; Faculty</h2>
             <p>
               Dedicated leaders guiding the school with wisdom, vision, and
               commitment.
@@ -273,40 +427,25 @@ export default function AboutPage() {
                 overflow: "hidden",
                 boxShadow: "var(--shadow-md)",
                 textAlign: "center",
-                transition: "all 0.3s",
+                border: "1px solid #f0f0f0",
               }}
             >
-              <div
-                style={{
-                  height: "280px",
-                  background:
-                    "linear-gradient(135deg, var(--primary-green), var(--dark-green))",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div
+              <div style={{ height: "280px", overflow: "hidden" }}>
+                <img
+                  src={withBasePath(managerMessage.image)}
+                  alt={managerMessage.name}
                   style={{
-                    width: "120px",
-                    height: "120px",
-                    background: "rgba(255,255,255,0.15)",
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "4px solid var(--accent-gold)",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "top",
+                    display: "block",
                   }}
-                >
-                  <i
-                    className="fas fa-user"
-                    style={{ fontSize: "48px", color: "var(--accent-gold)" }}
-                  ></i>
-                </div>
+                />
               </div>
               <div style={{ padding: "28px" }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "4px" }}>
-                  Rev. Fr. Principal
+                  {managerMessage.name}
                 </h3>
                 <p
                   style={{
@@ -316,19 +455,22 @@ export default function AboutPage() {
                     marginBottom: "12px",
                   }}
                 >
-                  Principal &amp; Administrator
+                  Manager &amp; Correspondent
                 </p>
                 <p
                   style={{
                     fontSize: "14px",
                     color: "var(--text-light)",
                     lineHeight: 1.6,
+                    marginBottom: "18px",
                   }}
                 >
-                  Leading the school with a vision for academic excellence and
-                  spiritual formation under the guidance of the Dominican
-                  Fathers.
+                  Ensuring our campus remains a sanctuary of growth where
+                  academic rigor is balanced with compassion.
                 </p>
+                <Link href="/about/manager" className="btn btn-outline">
+                  Read Message
+                </Link>
               </div>
             </div>
             <div
@@ -339,39 +481,25 @@ export default function AboutPage() {
                 overflow: "hidden",
                 boxShadow: "var(--shadow-md)",
                 textAlign: "center",
-                transition: "all 0.3s",
+                border: "1px solid #f0f0f0",
               }}
             >
-              <div
-                style={{
-                  height: "280px",
-                  background: "linear-gradient(135deg, var(--dark-green), #0a2a1a)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div
+              <div style={{ height: "280px", overflow: "hidden" }}>
+                <img
+                  src={withBasePath(principalMessage.image)}
+                  alt={principalMessage.name}
                   style={{
-                    width: "120px",
-                    height: "120px",
-                    background: "rgba(255,255,255,0.15)",
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "4px solid var(--accent-gold)",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "top",
+                    display: "block",
                   }}
-                >
-                  <i
-                    className="fas fa-user"
-                    style={{ fontSize: "48px", color: "var(--accent-gold)" }}
-                  ></i>
-                </div>
+                />
               </div>
               <div style={{ padding: "28px" }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "4px" }}>
-                  Rev. Fr. Manager
+                  {principalMessage.name}
                 </h3>
                 <p
                   style={{
@@ -381,18 +509,22 @@ export default function AboutPage() {
                     marginBottom: "12px",
                   }}
                 >
-                  Correspondent
+                  Principal
                 </p>
                 <p
                   style={{
                     fontSize: "14px",
                     color: "var(--text-light)",
                     lineHeight: 1.6,
+                    marginBottom: "18px",
                   }}
                 >
-                  Overseeing the school&apos;s administration and ensuring
-                  alignment with the educational vision of the Dominican Order.
+                  Leading our academic community so every child walks in with
+                  hope and walks out with pride.
                 </p>
+                <Link href="/about/principal" className="btn btn-outline">
+                  Read Message
+                </Link>
               </div>
             </div>
             <div
@@ -403,40 +535,24 @@ export default function AboutPage() {
                 overflow: "hidden",
                 boxShadow: "var(--shadow-md)",
                 textAlign: "center",
-                transition: "all 0.3s",
+                border: "1px solid #f0f0f0",
               }}
             >
-              <div
-                style={{
-                  height: "280px",
-                  background:
-                    "linear-gradient(135deg, var(--primary-green), var(--dark-green))",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <div
+              <div style={{ height: "280px", overflow: "hidden" }}>
+                <img
+                  src={withBasePath("/uploads/faculty/staff-group.jpeg")}
+                  alt="Faculty and Staff"
                   style={{
-                    width: "120px",
-                    height: "120px",
-                    background: "rgba(255,255,255,0.15)",
-                    borderRadius: "50%",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    border: "4px solid var(--accent-gold)",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
                   }}
-                >
-                  <i
-                    className="fas fa-user"
-                    style={{ fontSize: "48px", color: "var(--accent-gold)" }}
-                  ></i>
-                </div>
+                />
               </div>
               <div style={{ padding: "28px" }}>
                 <h3 style={{ fontSize: "20px", marginBottom: "4px" }}>
-                  Headmistress
+                  {chairmanMessage.role} &amp; Faculty
                 </h3>
                 <p
                   style={{
@@ -446,134 +562,34 @@ export default function AboutPage() {
                     marginBottom: "12px",
                   }}
                 >
-                  Academic Coordinator
+                  50+ Educators &amp; Staff
                 </p>
                 <p
                   style={{
                     fontSize: "14px",
                     color: "var(--text-light)",
                     lineHeight: 1.6,
+                    marginBottom: "18px",
                   }}
                 >
-                  Driving academic standards, curriculum implementation, and
-                  faculty development across all grade levels.
+                  Meet our Chairman&apos;s message, teaching faculty, and
+                  statutory CBSE disclosures.
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ background: "var(--white)" }}>
-        <div className="container">
-          <div className="section-header fade-in">
-            <div className="section-label">Our Strengths</div>
-            <h2>Why Parents Choose St. Dominic&apos;s</h2>
-            <p>
-              We don&apos;t just teach subjects — we shape character,
-              confidence, and competence.
-            </p>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2,1fr)",
-              gap: "24px",
-            }}
-          >
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-graduation-cap"></i>
-              </div>
-              <div>
-                <h3>Academic Excellence</h3>
-                <p>
-                  Consistently high CBSE board results with a focus on
-                  conceptual understanding, critical thinking, and
-                  application-based learning.
-                </p>
-              </div>
-            </div>
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-praying-hands"></i>
-              </div>
-              <div>
-                <h3>Value-Based Education</h3>
-                <p>
-                  Moral instruction, prayer sessions, and community service
-                  programs that instill compassion, honesty, and respect in
-                  every child.
-                </p>
-              </div>
-            </div>
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-users"></i>
-              </div>
-              <div>
-                <h3>Individual Attention</h3>
-                <p>
-                  Optimal student-teacher ratios ensure every child receives
-                  personalized guidance, mentoring, and support for their unique
-                  needs.
-                </p>
-              </div>
-            </div>
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-globe"></i>
-              </div>
-              <div>
-                <h3>Global Perspective</h3>
-                <p>
-                  Inter-school competitions, cultural exchanges, and modern
-                  pedagogy that prepare students for a connected, multicultural
-                  world.
-                </p>
-              </div>
-            </div>
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-palette"></i>
-              </div>
-              <div>
-                <h3>Co-Curricular Activities</h3>
-                <p>
-                  Extensive programs in music, dance, art, drama, debate, and
-                  clubs that nurture creativity and build well-rounded
-                  personalities.
-                </p>
-              </div>
-            </div>
-            <div
-              className="card fade-in"
-              style={{ display: "flex", gap: "20px", alignItems: "flex-start" }}
-            >
-              <div className="card-icon" style={{ minWidth: "56px" }}>
-                <i className="fas fa-hand-holding-heart"></i>
-              </div>
-              <div>
-                <h3>Safe &amp; Nurturing Environment</h3>
-                <p>
-                  Round-the-clock security, CCTV surveillance, safe transport,
-                  and a caring atmosphere where every child feels at home.
-                </p>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: "10px",
+                    justifyContent: "center",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <Link href="/about/chairman" className="btn btn-outline">
+                    Chairman
+                  </Link>
+                  <Link href="/faculty" className="btn btn-primary">
+                    View Faculty
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

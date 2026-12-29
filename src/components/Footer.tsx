@@ -1,6 +1,6 @@
 import Link from "next/link";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+import { schoolInfo } from "@/data/schoolContent";
+import { withBasePath } from "@/lib/assets";
 
 export default function Footer() {
   return (
@@ -12,7 +12,7 @@ export default function Footer() {
             <div className="footer-brand">
               <Link href="/" className="logo">
                 <img
-                  src={`${basePath}/logo.png`}
+                  src={withBasePath("/logo.png")}
                   alt="St. Dominic's School logo"
                   className="logo-icon"
                 />
@@ -24,21 +24,42 @@ export default function Footer() {
                 </div>
               </Link>
               <p className="footer-brand-desc">
-                Managed by the Dominican Fathers, St. Dominic&apos;s School is a
-                minority-run Catholic institution committed to excellence in
-                education, moral values, and holistic development.
+                Managed by the Dominican Fathers ({schoolInfo.trust}), St.
+                Dominic&apos;s School is a minority-run Catholic institution
+                committed to excellence in education, moral values, and holistic
+                development.
               </p>
               <div className="footer-social">
-                <a href="#" aria-label="Facebook">
+                <a
+                  href={schoolInfo.social.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Facebook"
+                >
                   <i className="fab fa-facebook-f"></i>
                 </a>
-                <a href="#" aria-label="Instagram">
+                <a
+                  href={schoolInfo.social.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                >
                   <i className="fab fa-instagram"></i>
                 </a>
-                <a href="#" aria-label="YouTube">
+                <a
+                  href={schoolInfo.social.youtube}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="YouTube"
+                >
                   <i className="fab fa-youtube"></i>
                 </a>
-                <a href="#" aria-label="WhatsApp">
+                <a
+                  href={schoolInfo.social.whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="WhatsApp"
+                >
                   <i className="fab fa-whatsapp"></i>
                 </a>
               </div>
@@ -52,8 +73,20 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/academics">
-                    <i className="fas fa-chevron-right"></i> Academics
+                  <Link href="/about/manager">
+                    <i className="fas fa-chevron-right"></i> Manager&apos;s
+                    Message
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/about/principal">
+                    <i className="fas fa-chevron-right"></i> Principal&apos;s
+                    Message
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/faculty">
+                    <i className="fas fa-chevron-right"></i> Faculty
                   </Link>
                 </li>
                 <li>
@@ -72,44 +105,44 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers">
-                    <i className="fas fa-chevron-right"></i> Careers
+                  <Link href="/videos">
+                    <i className="fas fa-chevron-right"></i> Videos
                   </Link>
                 </li>
               </ul>
             </div>
             <div className="footer-column">
-              <h4>Important</h4>
+              <h4>Mandatory &amp; Info</h4>
               <ul>
                 <li>
-                  <a href="#">
-                    <i className="fas fa-chevron-right"></i> CBSE Guidelines
-                  </a>
+                  <Link href="/mandatory-details">
+                    <i className="fas fa-chevron-right"></i> Mandatory Details
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">
+                  <Link href="/mandatory-details/school-calendar-2026-27">
                     <i className="fas fa-chevron-right"></i> Academic Calendar
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">
+                  <Link href="/mandatory-details/board-examination-result">
                     <i className="fas fa-chevron-right"></i> Exam Results
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">
+                  <Link href="/mandatory-details/fee-structure">
                     <i className="fas fa-chevron-right"></i> Fee Structure
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">
-                    <i className="fas fa-chevron-right"></i> Transport Routes
-                  </a>
+                  <Link href="/news">
+                    <i className="fas fa-chevron-right"></i> News &amp; Events
+                  </Link>
                 </li>
                 <li>
-                  <a href="#">
-                    <i className="fas fa-chevron-right"></i> Privacy Policy
-                  </a>
+                  <Link href="/contact">
+                    <i className="fas fa-chevron-right"></i> Contact Us
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -123,7 +156,7 @@ export default function Footer() {
                   <div className="footer-contact-text">
                     <span className="footer-contact-label">Address</span>
                     <span className="footer-contact-value">
-                      Mariashram, Badakabail, Bantwal, Karnataka
+                      {schoolInfo.fullAddress}
                     </span>
                   </div>
                 </div>
@@ -133,8 +166,11 @@ export default function Footer() {
                   </div>
                   <div className="footer-contact-text">
                     <span className="footer-contact-label">Phone</span>
-                    <a href="tel:+919686005158" className="footer-contact-value">
-                      +91 9686005158
+                    <a
+                      href={`tel:${schoolInfo.phoneRaw}`}
+                      className="footer-contact-value"
+                    >
+                      {schoolInfo.phone}
                     </a>
                   </div>
                 </div>
@@ -145,10 +181,10 @@ export default function Footer() {
                   <div className="footer-contact-text">
                     <span className="footer-contact-label">Email</span>
                     <a
-                      href="mailto:dominicguzman688@gmail.com"
+                      href={`mailto:${schoolInfo.email}`}
                       className="footer-contact-value"
                     >
-                      dominicguzman688@gmail.com
+                      {schoolInfo.email}
                     </a>
                   </div>
                 </div>
@@ -159,7 +195,7 @@ export default function Footer() {
                   <div className="footer-contact-text">
                     <span className="footer-contact-label">Office Hours</span>
                     <span className="footer-contact-value">
-                      Mon - Sat: 8:00 AM - 4:00 PM
+                      {schoolInfo.officeHours}
                     </span>
                   </div>
                 </div>
@@ -195,9 +231,9 @@ export default function Footer() {
               </p>
             </div>
             <div className="footer-bottom-links">
-              <a href="#">Terms of Use</a>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Sitemap</a>
+              <Link href="/mandatory-details">Mandatory Disclosure</Link>
+              <Link href="/admissions">Admissions</Link>
+              <Link href="/contact">Contact</Link>
             </div>
           </div>
         </div>

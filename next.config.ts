@@ -33,6 +33,45 @@ const nextConfig: NextConfig = {
               destination: `/${page}`,
               permanent: true,
             })),
+            // Legacy WordPress URLs from sdscbsebantwal.in
+            { source: "/about-us", destination: "/about", permanent: true },
+            {
+              source: "/about-us/manager",
+              destination: "/about/manager",
+              permanent: true,
+            },
+            {
+              source: "/about-principal",
+              destination: "/about/principal",
+              permanent: true,
+            },
+            {
+              source: "/about-chairman",
+              destination: "/about/chairman",
+              permanent: true,
+            },
+            {
+              source: "/facility",
+              destination: "/facilities",
+              permanent: true,
+            },
+            {
+              source: "/admission",
+              destination: "/admissions",
+              permanent: true,
+            },
+            { source: "/blog", destination: "/news", permanent: true },
+            {
+              source: "/testimonial",
+              destination: "/testimonials",
+              permanent: true,
+            },
+            { source: "/contact-us", destination: "/contact", permanent: true },
+            {
+              source: "/docs/:slug",
+              destination: "/mandatory-details/:slug",
+              permanent: true,
+            },
           ];
         },
       }),

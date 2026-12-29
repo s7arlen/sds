@@ -1,62 +1,27 @@
-import type { Metadata } from "next";
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { galleryPhotos } from "@/data/schoolContent";
+import { withBasePath } from "@/lib/assets";
 
-export const metadata: Metadata = {
-  title: "Gallery | St. Dominic's School CBSE - Mariashram",
-};
-
-const galleryItems = [
-  {
-    src: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1562774053-701939374585?w=400&q=80",
-    tall: true,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1596464716127-f2a82984de30?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&q=80",
-    tall: false,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80",
-    tall: false,
-  },
-];
+const categories = [
+  "All",
+  "Campus",
+  "Events",
+  "Sports",
+  "Activities",
+  "Achievements",
+] as const;
 
 export default function GalleryPage() {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  const filtered =
+    activeCategory === "All"
+      ? galleryPhotos
+      : galleryPhotos.filter((item) => item.category === activeCategory);
+
   return (
     <>
       <section className="page-hero">
@@ -84,42 +49,19 @@ export default function GalleryPage() {
             }}
             className="fade-in"
           >
-            <button
-              className="btn btn-primary"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              All
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              Campus
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              Events
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              Sports
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              Activities
-            </button>
-            <button
-              className="btn btn-outline"
-              style={{ padding: "10px 24px", fontSize: "14px" }}
-            >
-              Achievements
-            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={
+                  activeCategory === cat ? "btn btn-primary" : "btn btn-outline"
+                }
+                style={{ padding: "10px 24px", fontSize: "14px" }}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
           <div
             style={{
@@ -128,23 +70,25 @@ export default function GalleryPage() {
               gap: "16px",
             }}
           >
-            {galleryItems.map((item, idx) => (
+            {filtered.map((item, idx) => (
               <div
-                key={idx}
-                className="fade-in gallery-item"
+                key={`${item.src}-${idx}`}
+                className="fade-in visible gallery-item"
                 style={{
                   borderRadius: "12px",
                   overflow: "hidden",
                   position: "relative",
                   cursor: "pointer",
-                  ...(item.tall ? { gridRow: "span 2" } : {}),
+                  ...(activeCategory === "All" && item.tall
+                    ? { gridRow: "span 2" }
+                    : {}),
                 }}
               >
                 <img
-                  src={item.src}
-                  alt=""
+                  src={withBasePath(item.src)}
+                  alt={item.caption}
                   style={
-                    item.tall
+                    activeCategory === "All" && item.tall
                       ? {
                           width: "100%",
                           height: "100%",
@@ -165,16 +109,29 @@ export default function GalleryPage() {
                   style={{
                     position: "absolute",
                     inset: 0,
-                    background: "rgba(15,61,38,0.7)",
+                    background: "rgba(15,61,38,0.72)",
                     display: "flex",
+                    flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
+                    padding: "16px",
+                    textAlign: "center",
+                    gap: "8px",
                   }}
                 >
                   <i
                     className="fas fa-search-plus"
-                    style={{ color: "var(--accent-gold)", fontSize: "24px" }}
+                    style={{ color: "var(--accent-gold)", fontSize: "22px" }}
                   ></i>
+                  <span
+                    style={{
+                      color: "#fff",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {item.caption}
+                  </span>
                 </div>
               </div>
             ))}
