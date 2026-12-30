@@ -200,10 +200,18 @@ select.form-control { cursor: pointer; appearance: none; background-image: url("
 .footer-contact-value:hover { color: var(--white); }
 .footer-bottom { background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.06); padding: 20px 0; position: relative; z-index: 1; }
 .footer-bottom .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-bottom-row { width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-bottom-right { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-left: auto; }
 .footer-bottom p { color: rgba(255,255,255,0.5); font-size: 13px; }
 .footer-bottom-links { display: flex; gap: 24px; flex-wrap: wrap; }
 .footer-bottom-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.3s; }
 .footer-bottom-links a:hover { color: var(--accent-gold); }
+.footer-credit { color: rgba(255,255,255,0.62); font-size: 13px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.14); }
+.footer-credit strong { color: var(--accent-gold); font-weight: 600; }
+
+@media (max-width: 1360px) and (min-width: 769px) {
+    .footer-bottom { padding-right: 76px; }
+}
 
 /* ===== ANIMATIONS ===== */
 .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
@@ -257,8 +265,12 @@ select.form-control { cursor: pointer; appearance: none; background-image: url("
     .footer-grid { grid-template-columns: 1fr; gap: 32px; }
     .footer-brand { padding-right: 0; }
     .footer-top { padding: 50px 0 30px; }
+    .footer-bottom { padding: 22px 0 120px; }
     .footer-bottom .container { flex-direction: column; text-align: center; }
+    .footer-bottom-row { flex-direction: column; text-align: center; }
+    .footer-bottom-right { width: 100%; flex-direction: column; gap: 12px; margin-left: 0; }
     .footer-bottom-links { justify-content: center; }
+    .footer-credit { padding-left: 0; border-left: none; align-self: flex-end; }
     .section { padding: 56px 0; }
     .section-header { margin-bottom: 36px; }
     .section-header h2, .section-heading-lg { font-size: 28px; }

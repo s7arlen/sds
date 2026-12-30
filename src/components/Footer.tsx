@@ -206,34 +206,19 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="container">
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "16px",
-            }}
-          >
-            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-              <p>
-                &copy; St. Dominic&apos;s School, Mariashram. All rights
-                reserved.
-              </p>
-              <p
-                style={{
-                  color: "rgba(255,255,255,0.5)",
-                  fontSize: "13px",
-                  margin: 0,
-                }}
-              >
-                Developed by AppVertex. Built by Leston &amp; Lenstar.
-              </p>
-            </div>
-            <div className="footer-bottom-links">
-              <Link href="/mandatory-details">Mandatory Disclosure</Link>
-              <Link href="/admissions">Admissions</Link>
-              <Link href="/contact">Contact</Link>
+          <div className="footer-bottom-row">
+            <p>
+              &copy; St. Dominic&apos;s School, Mariashram. All rights reserved.
+            </p>
+            <div className="footer-bottom-right">
+              <div className="footer-bottom-links">
+                <Link href="/mandatory-details">Mandatory Disclosure</Link>
+                <Link href="/admissions">Admissions</Link>
+                <Link href="/contact">Contact</Link>
+              </div>
+              <span className="footer-credit">
+                Developed by <strong>AppVertex</strong>
+              </span>
             </div>
           </div>
         </div>
