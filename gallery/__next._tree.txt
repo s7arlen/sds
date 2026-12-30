@@ -1,0 +1,9 @@
+:HL["/sds/_next/static/chunks/3a9v08cwqj7dm.css","style"]
+:HL["/sds/_next/static/chunks/0er2j0ycnt802.css","style"]
+:HL["https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap","style"]
+:HL["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css","style"]
+:HL["/sds/logo.png","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"gallery","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(main)","h":32,"c":"$Q2"}]]
+0:{"b":"9Tg35fh-Hcut8Ns0wBzXR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

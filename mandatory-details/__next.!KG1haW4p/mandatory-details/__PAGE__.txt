@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/sds/_next/static/chunks/12zzghlqdi8c5.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/sds/_next/static/chunks/0_qpmdo6at-x9.js"
+c:"/sds/_next/static/chunks/3c8o9_soq_ll1.js"
+d:I[22016,["$4","$b","$c"],""]
+e:I[99486,["$4","$b","$c"],"default"]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+17:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"page-hero","children":["$","div",null,{"className":"container","children":[["$","h1",null,{"children":"Mandatory Details"}],["$","p",null,{"children":"CBSE Mandatory Public Disclosure, statutory certificates, academic records, and governance documents."}],["$","div",null,{"className":"breadcrumb","children":[["$","$Ld",null,{"href":"/","children":"Home"}]," ",["$","span",null,{"children":"/"}]," ",["$","span",null,{"children":"Mandatory Details"}]]}]]}]}],["$","section",null,{"className":"section","style":{"background":"var(--bg-warm)"},"children":["$","div",null,{"className":"container","children":[["$","div",null,{"className":"section-header fade-in","children":[["$","div",null,{"className":"section-label","children":"Public Disclosure"}],["$","h2",null,{"children":"Official School Documents & Disclosures"}],["$","p",null,{"children":"Browse or search all 22 official disclosure records organized across five statutory categories."}]]}],["$","$Le",null,{}]]}]}]],[["$","script","script-0",{"src":"/sds/_next/static/chunks/3c8o9_soq_ll1.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+2:[["children",{"s":"mandatory-details","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(main)","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Mandatory Details | St. Dominic's School CBSE - Mariashram"}],["$","meta","1",{"name":"description","content":"St. Dominic's School, Mariashram, Badakabail, Bantwal — CBSE Affiliated Institution managed by the Dominican Fathers (Unit of Dominic's Education Trust)."}],["$","meta","2",{"name":"keywords","content":"St. Dominic's School,CBSE School Bantwal,Mariashram Badakabail,Dominic's Education Trust,CBSE Bantwal Karnataka"}],["$","meta","3",{"property":"og:title","content":"St. Dominic's School CBSE - Mariashram"}],["$","meta","4",{"property":"og:description","content":"Where Learning Shapes Futures — CBSE Affiliated Institution in Mariashram, Badakabail, Bantwal."}],["$","meta","5",{"property":"og:site_name","content":"St. Dominic's School CBSE - Mariashram"}],["$","meta","6",{"property":"og:image","content":"https://s7arlen.github.io/sds/sds/uploads/campus/school-entrance.jpg"}],["$","meta","7",{"property":"og:image:alt","content":"St. Dominic's School Campus Entrance"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"St. Dominic's School CBSE - Mariashram"}],["$","meta","11",{"name":"twitter:description","content":"Quality CBSE education, moral values, and holistic development in Bantwal."}],["$","meta","12",{"name":"twitter:image","content":"https://s7arlen.github.io/sds/sds/uploads/campus/school-entrance.jpg"}],["$","meta","13",{"name":"twitter:image:alt","content":"St. Dominic's School Campus Entrance"}],["$","link","14",{"rel":"icon","href":"/sds/logo.png"}],["$","link","15",{"rel":"apple-touch-icon","href":"/sds/logo.png"}],["$","$L17","16",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$9"}},"u":"$@19","b":"9Tg35fh-Hcut8Ns0wBzXR"}
+11:null
+19:true
+9:300
+9:C
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"

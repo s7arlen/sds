@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://s7arlen.github.io/sds/sitemap.xml
