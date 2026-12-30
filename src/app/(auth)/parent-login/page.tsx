@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ParentLoginForm from "./ParentLoginForm";
 import ParentLoginNav from "./ParentLoginNav";
 import styles from "./parent-login.module.css";
 
@@ -17,29 +18,7 @@ export default function ParentLoginPage() {
             Access the parent portal to track attendance, view announcements,
             and stay updated on your child&rsquo;s academic progress.
           </p>
-          <form>
-            <div className={styles.formGroup}>
-              <label htmlFor="email">Email</label>
-              <input
-                id="email"
-                type="email"
-                className={styles.formControl}
-                placeholder="Enter your email"
-              />
-            </div>
-            <div className={styles.formGroup}>
-              <label htmlFor="password">Password</label>
-              <input
-                id="password"
-                type="password"
-                className={styles.formControl}
-                placeholder="Enter your password"
-              />
-            </div>
-            <button type="submit" className={styles.btnPrimary}>
-              Login
-            </button>
-          </form>
+          <ParentLoginForm />
         </div>
       </section>
     </div>

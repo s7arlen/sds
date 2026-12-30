@@ -306,38 +306,35 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section style={{ background: "var(--white)", padding: 0 }}>
-        <div className="map-banner">
-          <div style={{ textAlign: "center" }}>
-            <div
+      <section style={{ background: "var(--white)", padding: "48px 0" }}>
+        <div className="container">
+          <div
+            style={{
+              borderRadius: "20px",
+              overflow: "hidden",
+              boxShadow: "var(--shadow-lg)",
+              border: "1px solid #e5e7eb",
+            }}
+          >
+            <iframe
+              src="https://maps.google.com/maps?q=St.+Dominic%27s+School+Mariashram+Badakabail+Bantwal&output=embed"
+              title="St. Dominic's School Campus Location Map"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
               style={{
-                width: "80px",
-                height: "80px",
-                background: "var(--primary-green)",
-                borderRadius: "50%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                margin: "0 auto 16px",
+                width: "100%",
+                height: "380px",
+                border: 0,
+                display: "block",
               }}
-            >
-              <i
-                className="fas fa-map-marked-alt"
-                style={{ fontSize: "32px", color: "var(--accent-gold)" }}
-              ></i>
-            </div>
-            <h3 style={{ fontSize: "24px", marginBottom: "8px" }}>
-              Find Us on the Map
-            </h3>
-            <p style={{ color: "var(--text-light)" }}>
-              St. Dominic&apos;s School, Mariashram, Badakabail, Polali, Bantwal
-            </p>
+            />
+          </div>
+          <div style={{ textAlign: "center", marginTop: "20px" }}>
             <a
               href="https://maps.google.com/?q=St.+Dominic%27s+School+Mariashram+Badakabail+Bantwal"
               target="_blank"
               rel="noreferrer"
               className="btn btn-outline"
-              style={{ marginTop: "12px" }}
             >
               <i className="fas fa-external-link-alt"></i> Open in Google Maps
             </a>

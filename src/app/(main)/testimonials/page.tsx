@@ -69,6 +69,7 @@ export default function TestimonialsPage() {
                   <img
                     src={withBasePath(item.image)}
                     alt={item.name}
+                    loading="lazy"
                     style={{
                       width: "60px",
                       height: "60px",

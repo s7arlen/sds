@@ -119,6 +119,7 @@ export default function FacilitiesPage() {
                   <img
                     src={withBasePath(facility.image)}
                     alt={facility.title}
+                    loading="lazy"
                     style={{
                       width: "100%",
                       height: "100%",

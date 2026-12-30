@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { galleryPhotos } from "@/data/schoolContent";
 import { withBasePath } from "@/lib/assets";
 
@@ -16,11 +16,33 @@ const categories = [
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const filtered =
     activeCategory === "All"
       ? galleryPhotos
       : galleryPhotos.filter((item) => item.category === activeCategory);
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLightboxIdx(null);
+      if (e.key === "ArrowRight") {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev + 1) % filtered.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setLightboxIdx((prev) =>
+          prev === null ? null : (prev - 1 + filtered.length) % filtered.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightboxIdx, filtered.length]);
+
+  const activePhoto = lightboxIdx !== null ? filtered[lightboxIdx] : null;
 
   return (
     <>
@@ -53,7 +75,10 @@ export default function GalleryPage() {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setLightboxIdx(null);
+                }}
                 className={
                   activeCategory === cat ? "btn btn-primary" : "btn btn-outline"
                 }
@@ -65,8 +90,11 @@ export default function GalleryPage() {
           </div>
           <div className="grid-gallery">
             {filtered.map((item, idx) => (
-              <div
+              <button
+                type="button"
                 key={`${item.src}-${idx}`}
+                onClick={() => setLightboxIdx(idx)}
+                aria-label={`View ${item.caption}`}
                 className={`fade-in visible gallery-item${
                   activeCategory === "All" && item.tall ? " gallery-item-tall" : ""
                 }`}
@@ -75,11 +103,17 @@ export default function GalleryPage() {
                   overflow: "hidden",
                   position: "relative",
                   cursor: "pointer",
+                  border: "none",
+                  padding: 0,
+                  background: "transparent",
+                  display: "block",
+                  width: "100%",
                 }}
               >
                 <img
                   src={withBasePath(item.src)}
                   alt={item.caption}
+                  loading="lazy"
                   className="gallery-item-img"
                 />
                 <div
@@ -111,11 +145,75 @@ export default function GalleryPage() {
                     {item.caption}
                   </span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
       </section>
+
+      {activePhoto && lightboxIdx !== null && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.caption}
+          onClick={() => setLightboxIdx(null)}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            aria-label="Close lightbox"
+            onClick={() => setLightboxIdx(null)}
+          >
+            <i className="fas fa-times"></i>
+          </button>
+          {filtered.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-prev"
+                aria-label="Previous photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx(
+                    (lightboxIdx - 1 + filtered.length) % filtered.length
+                  );
+                }}
+              >
+                <i className="fas fa-chevron-left"></i>
+              </button>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-next"
+                aria-label="Next photo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setLightboxIdx((lightboxIdx + 1) % filtered.length);
+                }}
+              >
+                <i className="fas fa-chevron-right"></i>
+              </button>
+            </>
+          )}
+          <div
+            className="lightbox-dialog"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={withBasePath(activePhoto.src)}
+              alt={activePhoto.caption}
+              className="lightbox-img"
+            />
+            <div className="lightbox-caption">
+              <h3>{activePhoto.caption}</h3>
+              <p>
+                {activePhoto.category} &middot; {lightboxIdx + 1} of{" "}
+                {filtered.length}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

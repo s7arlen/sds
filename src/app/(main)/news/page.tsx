@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { recentNewsItems } from "@/data/schoolContent";
-import { withBasePath } from "@/lib/assets";
+import NewsFilterList from "@/components/NewsFilterList";
 
 export const metadata: Metadata = {
   title: "News & Events | St. Dominic's School CBSE - Mariashram",
@@ -30,84 +29,10 @@ export default function NewsPage() {
             <div className="section-label">Latest Updates</div>
             <h2>Recent News &amp; School Programmes</h2>
             <p>
-              Important announcements, awareness sessions, and celebrations from
-              our school community.
+              Click any story to read full event details, or filter by category.
             </p>
           </div>
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "20px",
-              maxWidth: "960px",
-              margin: "0 auto",
-            }}
-          >
-            {recentNewsItems.map((item) => (
-              <div
-                key={item.title}
-                className="fade-in news-card"
-                style={{
-                  borderLeft: `4px solid ${
-                    item.isNew ? "var(--accent-gold)" : "var(--primary-green)"
-                  }`,
-                }}
-              >
-                <div className="news-card-thumb">
-                  <img
-                    src={withBasePath(item.image)}
-                    alt={item.title}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
-                </div>
-                <div className="news-card-date">
-                  <span className="news-card-date-day">{item.day}</span>
-                  <span className="news-card-date-month">{item.monthYear}</span>
-                </div>
-                <div style={{ flex: 1 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "10px",
-                      marginBottom: "8px",
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    {item.isNew && (
-                      <span
-                        style={{
-                          background: "var(--accent-gold-light)",
-                          color: "var(--dark-green)",
-                          padding: "4px 12px",
-                          borderRadius: "4px",
-                          fontSize: "12px",
-                          fontWeight: 700,
-                        }}
-                      >
-                        NEW
-                      </span>
-                    )}
-                    <h3 style={{ fontSize: "20px" }}>{item.title}</h3>
-                  </div>
-                  <p
-                    style={{
-                      fontSize: "15px",
-                      color: "var(--text-body)",
-                      lineHeight: 1.7,
-                    }}
-                  >
-                    {item.summary}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <NewsFilterList />
         </div>
       </section>
 

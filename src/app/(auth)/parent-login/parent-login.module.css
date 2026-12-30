@@ -164,6 +164,46 @@
     font-size: 14px;
     width: 100%;
 }
+.passwordWrap {
+    position: relative;
+}
+.passwordWrap .formControl {
+    padding-right: 46px;
+}
+.togglePwdBtn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    font-size: 15px;
+    padding: 4px;
+}
+.alertError {
+    background: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    text-align: left;
+}
+.alertInfo {
+    background: var(--light-green);
+    border: 1px solid var(--primary-green);
+    color: var(--dark-green);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-bottom: 16px;
+    text-align: left;
+}
 
 @media (max-width: 900px) {
     .mobileMenuBtn {

@@ -3,6 +3,7 @@ import TopBar from "@/components/TopBar";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FadeInObserver from "@/components/FadeInObserver";
+import FloatingActions from "@/components/FloatingActions";
 
 export default function MainLayout({
   children,
@@ -15,6 +16,7 @@ export default function MainLayout({
       <Navbar />
       {children}
       <Footer />
+      <FloatingActions />
       <FadeInObserver />
     </>
   );

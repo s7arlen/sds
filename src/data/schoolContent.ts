@@ -279,60 +279,151 @@ export const schoolVideos = [
   },
 ];
 
-export const recentNewsItems = [
+export interface NewsArticle {
+  slug: string;
+  day: string;
+  monthYear: string;
+  isNew: boolean;
+  category: "Awareness" | "Celebrations" | "Community";
+  title: string;
+  image: string;
+  summary: string;
+  paragraphs: string[];
+}
+
+export const recentNewsItems: NewsArticle[] = [
   {
+    slug: "drugs-awareness-road-safety-rules",
     day: "21",
     monthYear: "Nov 2026",
     isNew: true,
+    category: "Awareness",
     title: "Nasha Muktha Vidyalaya and Traffic Safety Awareness",
     image: "/uploads/news/drugs-awareness-road-safety-rules.jpeg",
     summary:
       'Under the theme "Say No to Drugs – Be Safe, Be Responsible," St. Dominic\'s School, Badakabail, organised an awareness programme for students and parents on 21st November 2026 with Mrs. Shashikala B. (Dr. Thunga\'s Manaswini Hospital), PSI Mr. Adarsh, ASI Mr. Lokesh (Bantwal Traffic Police), and Advocate Mr. Padmanabha S. Alike.',
+    paragraphs: [
+      'St. Dominic\'s School, Badakabail, organised a Nasha Muktha Vidyalaya and Traffic Safety Awareness Programme under the theme "Say No to Drugs – Be Safe, Be Responsible" on Saturday, 21st November 2026, at 11:00 a.m. on the school campus. The programme aimed to educate students and parents on the harmful effects of substance abuse, the importance of leading a healthy, addiction-free life, and the necessity of strictly adhering to traffic rules and regulations.',
+      "The event was graced by the school Correspondent, Rev. Fr. Sunil Christopher D'Souza, Principal Rev. Fr. Francis Arun D'Souza, along with the management, teaching and non-teaching staff, parents, and students. Three distinguished resource persons shared their expertise and practical guidance during the session.",
+      'Mrs. Shashikala B., MSW (Medical & Psychiatry), Social Worker at Dr. Thunga\'s Manaswini Hospital, Mangaluru, spoke on the dangers of drugs, alcohol, and other addictive substances. Emphasising the adage "Prevention is better than cure," she urged parents to spend quality time with their children, maintain open and regular communication, and understand their emotional needs.',
+      "Mr. Adarsh, Police Sub-Inspector, and Mr. Lokesh, Assistant Sub-Inspector, Traffic Police, Bantwal, addressed the gathering on road safety practices. They underscored that students under 18 years of age are strictly prohibited from driving vehicles and cautioned parents against permitting underage driving.",
+      "Mr. Padmanabha S. Alike, B.A., LL.B., Advocate and Notary, Government of Karnataka, elaborated on the legal framework governing road safety, highlighting the necessity of wearing helmets, carrying a valid licence, and obeying traffic signals.",
+      "In his concluding address, Rev. Fr. Sunil Christopher D'Souza reminded the audience that road safety is a collective duty and the session concluded with a unified pledge to stay away from drugs and follow traffic regulations.",
+    ],
   },
   {
+    slug: "childrens-day",
     day: "14",
     monthYear: "Nov 2026",
     isNew: false,
+    category: "Celebrations",
     title: "Children's Day 2026",
     image: "/uploads/news/childrens-day.jpeg",
     summary:
       'Guided by the theme "Children are not just our future; they are the joy of our present," Principal Rev. Fr. Francis Arun D\'Souza and Correspondent Rev. Fr. Sunil Christopher D\'Souza encouraged students on good behaviour, humanity, and daily English practice, while the PTA honoured AICS Cultural and Sports achievers.',
+    paragraphs: [
+      'St. Dominic\'s School, Mariashram, Badakabail, Bantwal, celebrated Children\'s Day 2026 on Saturday, November 14, 2026, starting at 9:45 a.m. in the School Auditorium. Guided by the celebration\'s theme, "Children are not just our future; they are the joy of our present," the programme brought the school community together to honour students and encourage their all-round growth.',
+      "Addressing the gathering, Principal Rev. Fr. Francis Arun D'Souza and Correspondent Rev. Fr. Sunil Christopher D'Souza shared thoughtful guidance with the students on building strong character for the years ahead, cultivating good behaviour, and practicing humanity.",
+      "The leadership also encouraged students to make it a regular habit to speak in English within the school premises to build confidence and fluency for future opportunities.",
+      "As a special highlight of the event, the PTA Committee members distributed gifts as a token of love and appreciation to the AICS Cultural and Sports achievers, alongside joyful teacher performances.",
+    ],
   },
   {
+    slug: "helping-heroes-day",
     day: "12",
     monthYear: "Nov 2026",
     isNew: false,
+    category: "Celebrations",
     title: "Helping Heroes Day",
     image: "/uploads/news/helping-heroes-day.jpg",
     summary:
       "The Kindergarten wing hosted Helping Heroes Day at the KG Hall, where our youngest learners dressed up and celebrated community helpers including doctors, firefighters, police officers, teachers, farmers, and chefs.",
+    paragraphs: [
+      "The Kindergarten section of St. Dominic's School, Mariashram, Badakabail, hosted its vibrant Helping Heroes Day celebration on Thursday, 12 November 2026, at 10:00 AM in the KG Hall, graced by Principal Fr. Francis Arun D'Souza and Correspondent Fr. Sunil Christopher D'Souza.",
+      "Designed to introduce young students to the everyday heroes who keep our communities safe, healthy, and thriving, the event centered around healthcare & emergency responders (doctors, firefighters, police officers) and essential workers (teachers, farmers, chefs).",
+      "Students dressed up, shared insights about their favourite community helpers, and learned the value of gratitude and service. Principal Fr. Francis Arun D'Souza warmly appreciated the young participants for taking part with courage and enthusiasm.",
+    ],
   },
   {
+    slug: "gandhi-jayanthi-2026-27",
     day: "02",
     monthYear: "Oct 2026",
     isNew: false,
+    category: "Celebrations",
     title: "Gandhi Jayanti Celebration 2026-27",
     image: "/uploads/news/gandhi-jayanthi-2026-27.jpg",
     summary:
       'Students of Grades 1 and 2 presented a heartfelt skit, dance, speech, and patriotic song honouring Mahatma Gandhi and his enduring principles of truth, non-violence (Ahimsa), and unity.',
+    paragraphs: [
+      "St. Dominic's School, Mariashram, Badakabail, celebrated Gandhi Jayanti on 2nd October 2026 at 9:15 a.m., paying tribute to the Father of the Nation, Mahatma Gandhi, and his principles of truth, non-violence, peace, unity, and simplicity.",
+      'Emphasising Gandhi\'s inspiring message, "Be the change you wish to see in the world," the celebration reminded students that positive change begins with kindness, honesty, respect, and peaceful behaviour.',
+      "Talented students of Grade 1 and Grade 2 showcased a heart-touching skit depicting key episodes from Mahatma Gandhi's life, followed by a vibrant dance, speech, and soulful patriotic song.",
+    ],
   },
   {
+    slug: "free-health-checkup-blood-donation-camp",
     day: "16",
     monthYear: "Sep 2026",
     isNew: false,
+    category: "Community",
     title: "Free Health Check-up & Blood Donation Camp",
     image: "/uploads/news/free-health-checkup-blood-donation-camp.jpg",
     summary:
       "In collaboration with Father Muller Hospital (Thumbay & Kankanady) and Lions Club Thodambila–Benjanapadavu, the school hosted multi-specialty consultations, student hygiene & dental sessions, and a community blood donation drive.",
+    paragraphs: [
+      "St. Dominic's School, Mariashram, Badakabail, organised a comprehensive Free Health Check-Up Camp & Blood Donation Camp on Wednesday, September 16, 2026, from 9:00 AM to 1:00 PM in collaboration with Father Muller Hospital (Thumbay), Father Muller Medical College Hospital (Kankanady), and Lions Club of Thodambila–Benjanapadavu.",
+      "Tailored health awareness sessions were conducted across grade levels: Dental Care for Grades 1 to 4, Personal Hygiene for Grades 5 to 7, and Adolescent & Menstrual Health guidance for Grades 8 to 10.",
+      "Numerous community members, staff, and well-wishers donated blood to support emergency medical care in the region. Every donor was honoured with a Donor Certificate and a complimentary Rs. 5 Lakh Personal Accident Insurance Policy.",
+    ],
   },
   {
+    slug: "teachers-day-celebration",
     day: "05",
     monthYear: "Sep 2026",
     isNew: false,
+    category: "Celebrations",
     title: "Teachers' Day: A Tribute to Our Inspiring Teachers",
     image: "/uploads/news/teachers-day-celebration.jpeg",
     summary:
       "Organised by Class 10 students to honour teaching and non-teaching staff with cultural dances, skits, staff games, and saplings distributed by the PTA Executive Committee.",
+    paragraphs: [
+      "St. Dominic's School, Mariashram celebrated Teachers' Day on 5 September 2026 with enthusiasm and gratitude. The programme was organised by Class 10 students to honour and appreciate the dedicated service and unwavering support of their teachers and staff.",
+      "Students presented cultural dances and skits expressing heartfelt appreciation, followed by entertaining games organised for both teaching and non-teaching staff with prizes for winners.",
+      "The Correspondent and Principal acknowledged the sincere efforts of every staff member, and the Parent-Teacher Executive Committee distributed saplings symbolizing growth, nurturing, and care.",
+    ],
+  },
+];
+
+export const heroSlides = [
+  {
+    badge: "CBSE Affiliated · Unit of Dominic's Education Trust®",
+    titleStart: "Where Learning ",
+    titleAccent: "Shapes",
+    titleEnd: " Futures",
+    subtitle:
+      "We nurture young minds with quality education, strong values, and life-ready skills to build confident, responsible citizens of tomorrow.",
+    image: "/uploads/campus/school-entrance.jpg",
+    imageAlt: "St. Dominic's School Main Entrance",
+  },
+  {
+    badge: "Certified & Trusted Education",
+    titleStart: "Educating Minds. ",
+    titleAccent: "Shaping",
+    titleEnd: " Character.",
+    subtitle:
+      "A value-driven learning environment rooted in St. Dominic's vision—focused on discipline, academic excellence, and holistic growth.",
+    image: "/uploads/campus/school-greenery.jpg",
+    imageAlt: "St. Dominic's School Green Campus",
+  },
+  {
+    badge: "A Place Where Every Child Matters",
+    titleStart: "Building Bright ",
+    titleAccent: "Minds",
+    titleEnd: " for Tomorrow",
+    subtitle:
+      "We provide a caring, safe, and inspiring campus where students walk in with hope and walk out with pride.",
+    image: "/uploads/campus/school-front.jpg",
+    imageAlt: "St. Dominic's School Building",
   },
 ];
 

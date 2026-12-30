@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { facultyMembers } from "@/data/faculty";
+import FacultyDirectory from "@/components/FacultyDirectory";
 import { withBasePath } from "@/lib/assets";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function FacultyPage() {
           <div
             className="fade-in"
             style={{
-              marginBottom: "48px",
+              marginBottom: "40px",
               borderRadius: "20px",
               overflow: "hidden",
               boxShadow: "var(--shadow-xl)",
@@ -61,43 +61,7 @@ export default function FacultyPage() {
             />
           </div>
 
-          <div className="grid-faculty">
-            {facultyMembers.map((member, idx) => (
-              <div
-                key={`${member.name}-${idx}`}
-                className="card fade-in"
-                style={{ padding: "0", overflow: "hidden", textAlign: "center" }}
-              >
-                <div style={{ height: "240px", overflow: "hidden" }}>
-                  <img
-                    src={withBasePath(member.image)}
-                    alt={member.name}
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      objectPosition: "top",
-                      display: "block",
-                    }}
-                  />
-                </div>
-                <div style={{ padding: "18px 16px" }}>
-                  <h3 style={{ fontSize: "17px", marginBottom: "4px" }}>
-                    {member.name}
-                  </h3>
-                  <p
-                    style={{
-                      fontSize: "13px",
-                      color: "var(--primary-green)",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {member.role}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <FacultyDirectory />
         </div>
       </section>
     </>
